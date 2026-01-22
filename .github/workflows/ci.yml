@@ -1,0 +1,237 @@
+name: CI/CD Pipeline - Test Automation
+
+on:
+  push:
+    branches: [ main, develop ]
+  pull_request:
+    branches: [ main, develop ]
+
+jobs:
+  # Job 1: API Tests
+  api-tests:
+    name: API Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Run API Tests
+      run: npm run test:api:all
+      env:
+        NODE_OPTIONS: ''
+
+    - name: Generate API Test Report
+      if: always()
+      run: npm run allure:generate
+
+    - name: Upload API Test Results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: api-test-results
+        path: |
+          allure-results/
+          allure-report/
+        retention-days: 7
+
+  # Job 2: UI Tests
+  ui-tests:
+    name: UI Tests
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Install Playwright browsers
+      run: npx playwright install --with-deps
+
+    - name: Run UI Tests
+      run: npm run test:ui:all
+      env:
+        NODE_OPTIONS: ''
+        HEADLESS: 'true'
+
+    - name: Generate UI Test Report
+      if: always()
+      run: npm run allure:generate
+
+    - name: Upload UI Test Results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: ui-test-results
+        path: |
+          allure-results/
+          allure-report/
+          reports/
+        retention-days: 7
+
+    - name: Upload Playwright Report
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: playwright-report
+        path: playwright-report/
+        retention-days: 7
+
+  # Job 3: Combined Tests (runs after individual tests pass)
+  integration-tests:
+    name: Integration Tests
+    runs-on: ubuntu-latest
+    needs: [api-tests, ui-tests]
+    if: success()
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Install Playwright browsers
+      run: npx playwright install --with-deps
+
+    - name: Run All Tests
+      run: npm run test:all
+      env:
+        NODE_OPTIONS: ''
+        HEADLESS: 'true'
+
+    - name: Generate Combined Test Report
+      if: always()
+      run: npm run allure:generate
+
+    - name: Upload Combined Test Results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: integration-test-results
+        path: |
+          allure-results/
+          allure-report/
+          reports/
+        retention-days: 30
+
+  # Job 4: Test Report Summary
+  test-summary:
+    name: Test Summary
+    runs-on: ubuntu-latest
+    needs: [api-tests, ui-tests, integration-tests]
+    if: always()
+    
+    steps:
+    - name: Download API Test Results
+      if: always()
+      uses: actions/download-artifact@v4
+      with:
+        name: api-test-results
+        path: ./api-results/
+
+    - name: Download UI Test Results
+      if: always()
+      uses: actions/download-artifact@v4
+      with:
+        name: ui-test-results
+        path: ./ui-results/
+
+    - name: Download Integration Test Results
+      if: always()
+      uses: actions/download-artifact@v4
+      with:
+        name: integration-test-results
+        path: ./integration-results/
+
+    - name: Create Test Summary
+      if: always()
+      run: |
+        echo "# 🧪 Test Execution Summary" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "## Test Results" >> $GITHUB_STEP_SUMMARY
+        echo "- **API Tests**: ${{ needs.api-tests.result }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **UI Tests**: ${{ needs.ui-tests.result }}" >> $GITHUB_STEP_SUMMARY
+        echo "- **Integration Tests**: ${{ needs.integration-tests.result }}" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "## 📊 Reports Available" >> $GITHUB_STEP_SUMMARY
+        echo "- Allure Test Reports in job artifacts" >> $GITHUB_STEP_SUMMARY
+        echo "- Playwright Reports (UI tests)" >> $GITHUB_STEP_SUMMARY
+        echo "- Test logs and screenshots" >> $GITHUB_STEP_SUMMARY
+        echo "" >> $GITHUB_STEP_SUMMARY
+        echo "**Commit**: ${{ github.sha }}" >> $GITHUB_STEP_SUMMARY
+        echo "**Branch**: ${{ github.ref_name }}" >> $GITHUB_STEP_SUMMARY
+
+  # Job 5: Code Quality & Security (Optional)
+  code-quality:
+    name: Code Quality & Linting
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v4
+
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: '18'
+        cache: 'npm'
+
+    - name: Install dependencies
+      run: npm ci
+
+    - name: Run ESLint
+      if: always()
+      run: |
+        if [ -f ".eslintrc.json" ]; then
+          npx eslint . --ext .js --format=json --output-file=eslint-report.json || true
+          npx eslint . --ext .js
+        else
+          echo "ESLint config not found, skipping linting"
+        fi
+
+    - name: Run Prettier Check
+      if: always()
+      run: |
+        if [ -f ".prettierrc.json" ]; then
+          npx prettier --check .
+        else
+          echo "Prettier config not found, skipping formatting check"
+        fi
+
+    - name: Upload Code Quality Results
+      if: always()
+      uses: actions/upload-artifact@v4
+      with:
+        name: code-quality-results
+        path: |
+          eslint-report.json
+        retention-days: 7
+
+# Environment variables for all jobs
+env:
+  FORCE_COLOR: 1
+  CI: true
