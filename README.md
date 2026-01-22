@@ -1,7 +1,7 @@
 # Playwright + Cucumber Test Automation Framework
 
-![CI/CD Pipeline](https://github.com/YOUR_USERNAME/YOUR_REPO_NAME/workflows/CI/CD%20Pipeline%20-%20Test%20Automation/badge.svg)
-![Nightly Tests](https://github.com/YOUR_USERNAME/YOUR_REPO_NAME/workflows/Nightly%20Test%20Suite/badge.svg)
+![CI/CD Pipeline](https://github.com/ziyanda8611/StructureITAssessment/workflows/CI/CD%20Pipeline%20-%20Test%20Automation/badge.svg)
+![Nightly Tests](https://github.com/ziyanda8611/StructureITAssessment/workflows/Nightly%20Test%20Suite/badge.svg)
 
 Modern test automation framework with Playwright and Cucumber featuring Page Object Model and Allure reporting.
 
