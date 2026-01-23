@@ -8,7 +8,7 @@ class CommonUtils {
    * @returns {Promise} Promise that resolves after timeout
    */
   static async wait(ms) {
-    return new Promise(resolve => setTimeout(resolve, ms))
+    return new Promise(resolve => setTimeout(resolve, ms));
   }
 
   /**
@@ -19,20 +19,20 @@ class CommonUtils {
    * @returns {Promise} Promise that resolves with operation result
    */
   static async retry(operation, maxRetries = 3, baseDelay = 1000) {
-    let lastError
+    let lastError;
 
     for (let i = 0; i <= maxRetries; i++) {
       try {
-        return await operation()
+        return await operation();
       } catch (error) {
-        lastError = error
+        lastError = error;
 
         if (i === maxRetries) {
-          throw lastError
+          throw lastError;
         }
 
-        const delay = baseDelay * Math.pow(2, i)
-        await this.wait(delay)
+        const delay = baseDelay * Math.pow(2, i);
+        await this.wait(delay);
       }
     }
   }
@@ -47,11 +47,11 @@ class CommonUtils {
     length = 10,
     characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
   ) {
-    let result = ''
+    let result = '';
     for (let i = 0; i < length; i++) {
-      result += characters.charAt(Math.floor(Math.random() * characters.length))
+      result += characters.charAt(Math.floor(Math.random() * characters.length));
     }
-    return result
+    return result;
   }
 
   /**
@@ -61,7 +61,7 @@ class CommonUtils {
    * @returns {number} Random number
    */
   static generateRandomNumber(min = 0, max = 100) {
-    return Math.floor(Math.random() * (max - min + 1)) + min
+    return Math.floor(Math.random() * (max - min + 1)) + min;
   }
 
   /**
@@ -70,7 +70,7 @@ class CommonUtils {
    * @returns {Object} Cloned object
    */
   static deepClone(obj) {
-    return JSON.parse(JSON.stringify(obj))
+    return JSON.parse(JSON.stringify(obj));
   }
 
   /**
@@ -80,21 +80,21 @@ class CommonUtils {
    * @returns {Object} Merged object
    */
   static deepMerge(target, ...sources) {
-    if (!sources.length) return target
-    const source = sources.shift()
+    if (!sources.length) return target;
+    const source = sources.shift();
 
     if (this.isObject(target) && this.isObject(source)) {
       for (const key in source) {
         if (this.isObject(source[key])) {
-          if (!target[key]) Object.assign(target, { [key]: {} })
-          this.deepMerge(target[key], source[key])
+          if (!target[key]) Object.assign(target, { [key]: {} });
+          this.deepMerge(target[key], source[key]);
         } else {
-          Object.assign(target, { [key]: source[key] })
+          Object.assign(target, { [key]: source[key] });
         }
       }
     }
 
-    return this.deepMerge(target, ...sources)
+    return this.deepMerge(target, ...sources);
   }
 
   /**
@@ -103,7 +103,7 @@ class CommonUtils {
    * @returns {boolean} True if object
    */
   static isObject(item) {
-    return item && typeof item === 'object' && !Array.isArray(item)
+    return item && typeof item === 'object' && !Array.isArray(item);
   }
 
   /**
@@ -113,13 +113,13 @@ class CommonUtils {
    * @returns {string} Formatted date
    */
   static formatDate(date, format = 'YYYY-MM-DD') {
-    const d = new Date(date)
-    const year = d.getFullYear()
-    const month = String(d.getMonth() + 1).padStart(2, '0')
-    const day = String(d.getDate()).padStart(2, '0')
-    const hours = String(d.getHours()).padStart(2, '0')
-    const minutes = String(d.getMinutes()).padStart(2, '0')
-    const seconds = String(d.getSeconds()).padStart(2, '0')
+    const d = new Date(date);
+    const year = d.getFullYear();
+    const month = String(d.getMonth() + 1).padStart(2, '0');
+    const day = String(d.getDate()).padStart(2, '0');
+    const hours = String(d.getHours()).padStart(2, '0');
+    const minutes = String(d.getMinutes()).padStart(2, '0');
+    const seconds = String(d.getSeconds()).padStart(2, '0');
 
     return format
       .replace('YYYY', year)
@@ -127,7 +127,7 @@ class CommonUtils {
       .replace('DD', day)
       .replace('HH', hours)
       .replace('mm', minutes)
-      .replace('ss', seconds)
+      .replace('ss', seconds);
   }
 
   /**
@@ -135,7 +135,7 @@ class CommonUtils {
    * @returns {string} Current timestamp
    */
   static getTimestamp() {
-    return this.formatDate(new Date(), 'YYYY-MM-DD_HH-mm-ss')
+    return this.formatDate(new Date(), 'YYYY-MM-DD_HH-mm-ss');
   }
 
   /**
@@ -144,7 +144,7 @@ class CommonUtils {
    * @returns {string} Sanitized string
    */
   static sanitizeFilename(str) {
-    return str.replace(/[^a-z0-9]/gi, '_').toLowerCase()
+    return str.replace(/[^a-z0-9]/gi, '_').toLowerCase();
   }
 
   /**
@@ -154,8 +154,8 @@ class CommonUtils {
    */
   static toCamelCase(str) {
     return str.replace(/([-_][a-z])/gi, match => {
-      return match.toUpperCase().replace('-', '').replace('_', '')
-    })
+      return match.toUpperCase().replace('-', '').replace('_', '');
+    });
   }
 
   /**
@@ -167,7 +167,7 @@ class CommonUtils {
     return str
       .replace(/([A-Z])/g, '_$1')
       .toLowerCase()
-      .replace(/^_/, '')
+      .replace(/^_/, '');
   }
 
   /**
@@ -176,8 +176,8 @@ class CommonUtils {
    * @returns {boolean} True if valid email
    */
   static isValidEmail(email) {
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-    return emailRegex.test(email)
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return emailRegex.test(email);
   }
 
   /**
@@ -187,10 +187,10 @@ class CommonUtils {
    */
   static isValidUrl(url) {
     try {
-      new URL(url)
-      return true
+      new URL(url);
+      return true;
     } catch {
-      return false
+      return false;
     }
   }
 
@@ -201,8 +201,8 @@ class CommonUtils {
    * @returns {boolean} True if arrays are equal
    */
   static arraysEqual(arr1, arr2) {
-    if (arr1.length !== arr2.length) return false
-    return arr1.every((val, index) => val === arr2[index])
+    if (arr1.length !== arr2.length) return false;
+    return arr1.every((val, index) => val === arr2[index]);
   }
 
   /**
@@ -211,7 +211,7 @@ class CommonUtils {
    * @returns {Array} Array without duplicates
    */
   static removeDuplicates(arr) {
-    return [...new Set(arr)]
+    return [...new Set(arr)];
   }
 
   /**
@@ -221,11 +221,11 @@ class CommonUtils {
    * @returns {Array} Array of chunks
    */
   static chunkArray(arr, size) {
-    const chunks = []
+    const chunks = [];
     for (let i = 0; i < arr.length; i += size) {
-      chunks.push(arr.slice(i, i + size))
+      chunks.push(arr.slice(i, i + size));
     }
-    return chunks
+    return chunks;
   }
 
   /**
@@ -235,7 +235,7 @@ class CommonUtils {
    * @returns {*} Property value
    */
   static getNestedProperty(obj, path) {
-    return path.split('.').reduce((current, key) => current?.[key], obj)
+    return path.split('.').reduce((current, key) => current?.[key], obj);
   }
 
   /**
@@ -245,18 +245,18 @@ class CommonUtils {
    * @param {*} value - Value to set
    */
   static setNestedProperty(obj, path, value) {
-    const keys = path.split('.')
-    let current = obj
+    const keys = path.split('.');
+    let current = obj;
 
     for (let i = 0; i < keys.length - 1; i++) {
-      const key = keys[i]
+      const key = keys[i];
       if (!current[key] || typeof current[key] !== 'object') {
-        current[key] = {}
+        current[key] = {};
       }
-      current = current[key]
+      current = current[key];
     }
 
-    current[keys[keys.length - 1]] = value
+    current[keys[keys.length - 1]] = value;
   }
 
   /**
@@ -266,8 +266,8 @@ class CommonUtils {
    * @returns {number} Percentage difference
    */
   static getPercentageDifference(oldValue, newValue) {
-    if (oldValue === 0) return newValue === 0 ? 0 : 100
-    return ((newValue - oldValue) / oldValue) * 100
+    if (oldValue === 0) return newValue === 0 ? 0 : 100;
+    return ((newValue - oldValue) / oldValue) * 100;
   }
 
   /**
@@ -277,7 +277,7 @@ class CommonUtils {
    * @returns {number} Rounded number
    */
   static roundToDecimals(num, decimals = 2) {
-    return Math.round(num * Math.pow(10, decimals)) / Math.pow(10, decimals)
+    return Math.round(num * Math.pow(10, decimals)) / Math.pow(10, decimals);
   }
 
   /**
@@ -286,10 +286,10 @@ class CommonUtils {
    */
   static generateUUID() {
     return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g, function (c) {
-      const r = (Math.random() * 16) | 0
-      const v = c === 'x' ? r : (r & 0x3) | 0x8
-      return v.toString(16)
-    })
+      const r = (Math.random() * 16) | 0;
+      const v = c === 'x' ? r : (r & 0x3) | 0x8;
+      return v.toString(16);
+    });
   }
 
   /**
@@ -298,7 +298,7 @@ class CommonUtils {
    * @returns {string} Escaped string
    */
   static escapeRegex(string) {
-    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
   /**
@@ -306,8 +306,8 @@ class CommonUtils {
    * @returns {boolean} True if running in CI
    */
   static isCI() {
-    return !!(process.env.CI || process.env.CONTINUOUS_INTEGRATION || process.env.GITHUB_ACTIONS)
+    return !!(process.env.CI || process.env.CONTINUOUS_INTEGRATION || process.env.GITHUB_ACTIONS);
   }
 }
 
-module.exports = { CommonUtils }
+module.exports = { CommonUtils };

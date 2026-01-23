@@ -1,0 +1,617 @@
+[
+  {
+    "description": "  As a developer\n  I want to test the cars API endpoints\n  So that I can verify the API functionality and data integrity",
+    "elements": [
+      {
+        "description": "",
+        "id": "cars-api-testing;get-all-cars-from-api",
+        "keyword": "Scenario",
+        "line": 11,
+        "name": "Get all cars from API",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 11502099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the API client is initialized",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:49"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7358000
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJiYXNlVVJMIjogImh0dHBzOi8vcHJhY3RpY2UuZXhwYW5kdGVzdGluZy5jb20iLAogICJjbGllbnRUeXBlIjogIkNhcnNBcGlDbGllbnQiLAogICJlbnZpcm9ubWVudCI6ICJzdGFnaW5nIiwKICAidGltZXN0YW1wIjogIjIwMjYtMDEtMjNUMDM6NDA6NTQuMjcyWiIKfQ==",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 12,
+            "name": "I send a GET request to \"/api/cars\"",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:72"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4922699
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJlbmRwb2ludCI6ICIvYXBpL2NhcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAic3RhdHVzIjogMjAwLAogICJyZXNwb25zZVRpbWUiOiAiMG1zIiwKICAidGltZXN0YW1wIjogIjIwMjYtMDEtMjNUMDM6NDA6NTQuMjc5WiIsCiAgImRhdGFTaXplIjogMywKICAicmF3RGF0YSI6IHsKICAgICJjYXJzIjogWwogICAgICB7CiAgICAgICAgImlkIjogMSwKICAgICAgICAiYnJhbmQiOiAiVG95b3RhIiwKICAgICAgICAibW9kZWwiOiAiQ29yb2xsYSIsCiAgICAgICAgInllYXIiOiAyMDIzLAogICAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogMiwKICAgICAgICAiYnJhbmQiOiAiSG9uZGEiLAogICAgICAgICJtb2RlbCI6ICJDaXZpYyIsCiAgICAgICAgInllYXIiOiAyMDIzLAogICAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogMywKICAgICAgICAiYnJhbmQiOiAiRm9yZCIsCiAgICAgICAgIm1vZGVsIjogIkV4cGxvcmVyIiwKICAgICAgICAieWVhciI6IDIwMjMsCiAgICAgICAgInR5cGUiOiAiU1VWIgogICAgICB9CiAgICBdLAogICAgInRvdGFsIjogMwogIH0sCiAgInByb2Nlc3NlZERhdGEiOiBbCiAgICB7CiAgICAgICJpZCI6IDEsCiAgICAgICJicmFuZCI6ICJUb3lvdGEiLAogICAgICAibW9kZWwiOiAiQ29yb2xsYSIsCiAgICAgICJ5ZWFyIjogMjAyMywKICAgICAgInR5cGUiOiAiU2VkYW4iCiAgICB9LAogICAgewogICAgICAiaWQiOiAyLAogICAgICAiYnJhbmQiOiAiSG9uZGEiLAogICAgICAibW9kZWwiOiAiQ2l2aWMiLAogICAgICAieWVhciI6IDIwMjMsCiAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgfSwKICAgIHsKICAgICAgImlkIjogMywKICAgICAgImJyYW5kIjogIkZvcmQiLAogICAgICAibW9kZWwiOiAiRXhwbG9yZXIiLAogICAgICAieWVhciI6IDIwMjMsCiAgICAgICJ0eXBlIjogIlNVViIKICAgIH0KICBdCn0=",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 13,
+            "name": "the response status should be 200",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:118"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1777400
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 14,
+            "name": "the response should contain cars data",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:130"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 3616400
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJ0b3RhbENhcnMiOiAzLAogICJzYW1wbGVDYXJzIjogWwogICAgewogICAgICAiaWQiOiAxLAogICAgICAiYnJhbmQiOiAiVG95b3RhIiwKICAgICAgIm1vZGVsIjogIkNvcm9sbGEiLAogICAgICAieWVhciI6IDIwMjMsCiAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgfSwKICAgIHsKICAgICAgImlkIjogMiwKICAgICAgImJyYW5kIjogIkhvbmRhIiwKICAgICAgIm1vZGVsIjogIkNpdmljIiwKICAgICAgInllYXIiOiAyMDIzLAogICAgICAidHlwZSI6ICJTZWRhbiIKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDMsCiAgICAgICJicmFuZCI6ICJGb3JkIiwKICAgICAgIm1vZGVsIjogIkV4cGxvcmVyIiwKICAgICAgInllYXIiOiAyMDIzLAogICAgICAidHlwZSI6ICJTVVYiCiAgICB9CiAgXSwKICAiYWxsQ2Fyc0JyYW5kcyI6IFsKICAgICJUb3lvdGEiLAogICAgIkhvbmRhIiwKICAgICJGb3JkIgogIF0sCiAgInRpbWVzdGFtcCI6ICIyMDI2LTAxLTIzVDAzOjQwOjU0LjI4NloiCn0=",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 15,
+            "name": "the cars data should be valid",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:152"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 2898800,
+              "error_message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at Proxy.<anonymous> (C:\\Users\\hansie.maphanga\\OneDrive - Investec\\Documents\\personalDocs\\StructureITTestAutomationAssessmentProject\\node_modules\\playwright\\lib\\matchers\\expect.js:224:24)\n    at AllureCucumberWorld.<anonymous> (C:\\Users\\hansie.maphanga\\OneDrive - Investec\\Documents\\personalDocs\\StructureITTestAutomationAssessmentProject\\src\\api\\stepDefinitions\\carsApiSteps.js:166:19)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 16,
+            "name": "each car should have required fields",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:196"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 184299
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@api-cars",
+            "line": 1
+          },
+          {
+            "name": "@smoke",
+            "line": 10
+          },
+          {
+            "name": "@get",
+            "line": 10
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "cars-api-testing;verify-cars-api-response-structure",
+        "keyword": "Scenario",
+        "line": 19,
+        "name": "Verify cars API response structure",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 839699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the API client is initialized",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:49"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 5287000
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJiYXNlVVJMIjogImh0dHBzOi8vcHJhY3RpY2UuZXhwYW5kdGVzdGluZy5jb20iLAogICJjbGllbnRUeXBlIjogIkNhcnNBcGlDbGllbnQiLAogICJlbnZpcm9ubWVudCI6ICJzdGFnaW5nIiwKICAidGltZXN0YW1wIjogIjIwMjYtMDEtMjNUMDM6NDA6NTQuMzA5WiIKfQ==",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 20,
+            "name": "I send a GET request to \"/api/cars\"",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:72"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7057199
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJlbmRwb2ludCI6ICIvYXBpL2NhcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAic3RhdHVzIjogMjAwLAogICJyZXNwb25zZVRpbWUiOiAiMG1zIiwKICAidGltZXN0YW1wIjogIjIwMjYtMDEtMjNUMDM6NDA6NTQuMzE0WiIsCiAgImRhdGFTaXplIjogMywKICAicmF3RGF0YSI6IHsKICAgICJjYXJzIjogWwogICAgICB7CiAgICAgICAgImlkIjogMSwKICAgICAgICAiYnJhbmQiOiAiVG95b3RhIiwKICAgICAgICAibW9kZWwiOiAiQ29yb2xsYSIsCiAgICAgICAgInllYXIiOiAyMDIzLAogICAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogMiwKICAgICAgICAiYnJhbmQiOiAiSG9uZGEiLAogICAgICAgICJtb2RlbCI6ICJDaXZpYyIsCiAgICAgICAgInllYXIiOiAyMDIzLAogICAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogMywKICAgICAgICAiYnJhbmQiOiAiRm9yZCIsCiAgICAgICAgIm1vZGVsIjogIkV4cGxvcmVyIiwKICAgICAgICAieWVhciI6IDIwMjMsCiAgICAgICAgInR5cGUiOiAiU1VWIgogICAgICB9CiAgICBdLAogICAgInRvdGFsIjogMwogIH0sCiAgInByb2Nlc3NlZERhdGEiOiBbCiAgICB7CiAgICAgICJpZCI6IDEsCiAgICAgICJicmFuZCI6ICJUb3lvdGEiLAogICAgICAibW9kZWwiOiAiQ29yb2xsYSIsCiAgICAgICJ5ZWFyIjogMjAyMywKICAgICAgInR5cGUiOiAiU2VkYW4iCiAgICB9LAogICAgewogICAgICAiaWQiOiAyLAogICAgICAiYnJhbmQiOiAiSG9uZGEiLAogICAgICAibW9kZWwiOiAiQ2l2aWMiLAogICAgICAieWVhciI6IDIwMjMsCiAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgfSwKICAgIHsKICAgICAgImlkIjogMywKICAgICAgImJyYW5kIjogIkZvcmQiLAogICAgICAibW9kZWwiOiAiRXhwbG9yZXIiLAogICAgICAieWVhciI6IDIwMjMsCiAgICAgICJ0eXBlIjogIlNVViIKICAgIH0KICBdCn0=",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 21,
+            "name": "the response status should be 200",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:118"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1358100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 22,
+            "name": "the response should be in JSON format",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:236"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 2532700
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 23,
+            "name": "the response should contain an array of cars",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:242"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1815000
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 24,
+            "name": "each car should have \"id\" field",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:248"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 10435599
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJmaWVsZE5hbWUiOiAiaWQiLAogICJ0b3RhbENhcnNDaGVja2VkIjogMywKICAidmFsaWRhdGlvblJlc3VsdHMiOiBbCiAgICB7CiAgICAgICJjYXJJbmRleCI6IDAsCiAgICAgICJjYXJJZCI6IDEsCiAgICAgICJmaWVsZE5hbWUiOiAiaWQiLAogICAgICAiZmllbGRWYWx1ZSI6IDEsCiAgICAgICJoYXNGaWVsZCI6IHRydWUsCiAgICAgICJpc0RlZmluZWQiOiB0cnVlCiAgICB9LAogICAgewogICAgICAiY2FySW5kZXgiOiAxLAogICAgICAiY2FySWQiOiAyLAogICAgICAiZmllbGROYW1lIjogImlkIiwKICAgICAgImZpZWxkVmFsdWUiOiAyLAogICAgICAiaGFzRmllbGQiOiB0cnVlLAogICAgICAiaXNEZWZpbmVkIjogdHJ1ZQogICAgfSwKICAgIHsKICAgICAgImNhckluZGV4IjogMiwKICAgICAgImNhcklkIjogMywKICAgICAgImZpZWxkTmFtZSI6ICJpZCIsCiAgICAgICJmaWVsZFZhbHVlIjogMywKICAgICAgImhhc0ZpZWxkIjogdHJ1ZSwKICAgICAgImlzRGVmaW5lZCI6IHRydWUKICAgIH0KICBdLAogICJhbGxWYWxpZCI6IHRydWUsCiAgInVuaXF1ZVZhbHVlcyI6IFsKICAgIDEsCiAgICAyLAogICAgMwogIF0sCiAgInRpbWVzdGFtcCI6ICIyMDI2LTAxLTIzVDAzOjQwOjU0LjMzM1oiCn0=",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 25,
+            "name": "each car should have \"name\" field",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:248"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 2088599,
+              "error_message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoHaveProperty\u001b[2m(\u001b[22m\u001b[32mpath\u001b[39m\u001b[2m)\u001b[22m\n\nExpected path: \u001b[32m\"name\"\u001b[39m\nReceived path: \u001b[31m[]\u001b[39m\n\nReceived value: \u001b[31m{\"brand\": \"Toyota\", \"id\": 1, \"model\": \"Corolla\", \"type\": \"Sedan\", \"year\": 2023}\u001b[39m\n    at Proxy.<anonymous> (C:\\Users\\hansie.maphanga\\OneDrive - Investec\\Documents\\personalDocs\\StructureITTestAutomationAssessmentProject\\node_modules\\playwright\\lib\\matchers\\expect.js:224:24)\n    at C:\\Users\\hansie.maphanga\\OneDrive - Investec\\Documents\\personalDocs\\StructureITTestAutomationAssessmentProject\\src\\api\\stepDefinitions\\carsApiSteps.js:252:17\n    at AllureCucumberWorld.<anonymous> (C:\\Users\\hansie.maphanga\\OneDrive - Investec\\Documents\\personalDocs\\StructureITTestAutomationAssessmentProject\\src\\api\\stepDefinitions\\carsApiSteps.js:251:29)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 26,
+            "name": "each car should have \"price\" field",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:248"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 211099
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@api-cars",
+            "line": 1
+          },
+          {
+            "name": "@functional",
+            "line": 18
+          },
+          {
+            "name": "@get",
+            "line": 18
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "cars-api-testing;verify-api-response-time",
+        "keyword": "Scenario",
+        "line": 30,
+        "name": "Verify API response time",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 2281900
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the API client is initialized",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:49"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4574500
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJiYXNlVVJMIjogImh0dHBzOi8vcHJhY3RpY2UuZXhwYW5kdGVzdGluZy5jb20iLAogICJjbGllbnRUeXBlIjogIkNhcnNBcGlDbGllbnQiLAogICJlbnZpcm9ubWVudCI6ICJzdGFnaW5nIiwKICAidGltZXN0YW1wIjogIjIwMjYtMDEtMjNUMDM6NDA6NTQuMzU3WiIKfQ==",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 31,
+            "name": "I send a GET request to \"/api/cars\"",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:72"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 7972999
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJlbmRwb2ludCI6ICIvYXBpL2NhcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAic3RhdHVzIjogMjAwLAogICJyZXNwb25zZVRpbWUiOiAiMG1zIiwKICAidGltZXN0YW1wIjogIjIwMjYtMDEtMjNUMDM6NDA6NTQuMzYxWiIsCiAgImRhdGFTaXplIjogMywKICAicmF3RGF0YSI6IHsKICAgICJjYXJzIjogWwogICAgICB7CiAgICAgICAgImlkIjogMSwKICAgICAgICAiYnJhbmQiOiAiVG95b3RhIiwKICAgICAgICAibW9kZWwiOiAiQ29yb2xsYSIsCiAgICAgICAgInllYXIiOiAyMDIzLAogICAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogMiwKICAgICAgICAiYnJhbmQiOiAiSG9uZGEiLAogICAgICAgICJtb2RlbCI6ICJDaXZpYyIsCiAgICAgICAgInllYXIiOiAyMDIzLAogICAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogMywKICAgICAgICAiYnJhbmQiOiAiRm9yZCIsCiAgICAgICAgIm1vZGVsIjogIkV4cGxvcmVyIiwKICAgICAgICAieWVhciI6IDIwMjMsCiAgICAgICAgInR5cGUiOiAiU1VWIgogICAgICB9CiAgICBdLAogICAgInRvdGFsIjogMwogIH0sCiAgInByb2Nlc3NlZERhdGEiOiBbCiAgICB7CiAgICAgICJpZCI6IDEsCiAgICAgICJicmFuZCI6ICJUb3lvdGEiLAogICAgICAibW9kZWwiOiAiQ29yb2xsYSIsCiAgICAgICJ5ZWFyIjogMjAyMywKICAgICAgInR5cGUiOiAiU2VkYW4iCiAgICB9LAogICAgewogICAgICAiaWQiOiAyLAogICAgICAiYnJhbmQiOiAiSG9uZGEiLAogICAgICAibW9kZWwiOiAiQ2l2aWMiLAogICAgICAieWVhciI6IDIwMjMsCiAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgfSwKICAgIHsKICAgICAgImlkIjogMywKICAgICAgImJyYW5kIjogIkZvcmQiLAogICAgICAibW9kZWwiOiAiRXhwbG9yZXIiLAogICAgICAieWVhciI6IDIwMjMsCiAgICAgICJ0eXBlIjogIlNVViIKICAgIH0KICBdCn0=",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 32,
+            "name": "the response status should be 200",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:118"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1948699
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 33,
+            "name": "the response time should be less than 5000ms",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:286"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1963199
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 34,
+            "name": "the response should contain cars data",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:130"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4558099
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJ0b3RhbENhcnMiOiAzLAogICJzYW1wbGVDYXJzIjogWwogICAgewogICAgICAiaWQiOiAxLAogICAgICAiYnJhbmQiOiAiVG95b3RhIiwKICAgICAgIm1vZGVsIjogIkNvcm9sbGEiLAogICAgICAieWVhciI6IDIwMjMsCiAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgfSwKICAgIHsKICAgICAgImlkIjogMiwKICAgICAgImJyYW5kIjogIkhvbmRhIiwKICAgICAgIm1vZGVsIjogIkNpdmljIiwKICAgICAgInllYXIiOiAyMDIzLAogICAgICAidHlwZSI6ICJTZWRhbiIKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDMsCiAgICAgICJicmFuZCI6ICJGb3JkIiwKICAgICAgIm1vZGVsIjogIkV4cGxvcmVyIiwKICAgICAgInllYXIiOiAyMDIzLAogICAgICAidHlwZSI6ICJTVVYiCiAgICB9CiAgXSwKICAiYWxsQ2Fyc0JyYW5kcyI6IFsKICAgICJUb3lvdGEiLAogICAgIkhvbmRhIiwKICAgICJGb3JkIgogIF0sCiAgInRpbWVzdGFtcCI6ICIyMDI2LTAxLTIzVDAzOjQwOjU0LjM3NFoiCn0=",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 743900
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@api-cars",
+            "line": 1
+          },
+          {
+            "name": "@performance",
+            "line": 29
+          },
+          {
+            "name": "@get",
+            "line": 29
+          }
+        ],
+        "type": "scenario"
+      },
+      {
+        "description": "",
+        "id": "cars-api-testing;complete-cars-api-workflow",
+        "keyword": "Scenario",
+        "line": 38,
+        "name": "Complete cars API workflow",
+        "steps": [
+          {
+            "keyword": "Before",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 1443099
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 8,
+            "name": "the API client is initialized",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:49"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 8501299
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJiYXNlVVJMIjogImh0dHBzOi8vcHJhY3RpY2UuZXhwYW5kdGVzdGluZy5jb20iLAogICJjbGllbnRUeXBlIjogIkNhcnNBcGlDbGllbnQiLAogICJlbnZpcm9ubWVudCI6ICJzdGFnaW5nIiwKICAidGltZXN0YW1wIjogIjIwMjYtMDEtMjNUMDM6NDA6NTQuMzk5WiIKfQ==",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "Given ",
+            "line": 39,
+            "name": "the API client is initialized",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:49"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 6570399
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJiYXNlVVJMIjogImh0dHBzOi8vcHJhY3RpY2UuZXhwYW5kdGVzdGluZy5jb20iLAogICJjbGllbnRUeXBlIjogIkNhcnNBcGlDbGllbnQiLAogICJlbnZpcm9ubWVudCI6ICJzdGFnaW5nIiwKICAidGltZXN0YW1wIjogIjIwMjYtMDEtMjNUMDM6NDA6NTQuNDA3WiIKfQ==",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "When ",
+            "line": 40,
+            "name": "I send a GET request to \"/api/cars\"",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:72"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 9023800
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJlbmRwb2ludCI6ICIvYXBpL2NhcnMiLAogICJtZXRob2QiOiAiR0VUIiwKICAic3RhdHVzIjogMjAwLAogICJyZXNwb25zZVRpbWUiOiAiMG1zIiwKICAidGltZXN0YW1wIjogIjIwMjYtMDEtMjNUMDM6NDA6NTQuNDE0WiIsCiAgImRhdGFTaXplIjogMywKICAicmF3RGF0YSI6IHsKICAgICJjYXJzIjogWwogICAgICB7CiAgICAgICAgImlkIjogMSwKICAgICAgICAiYnJhbmQiOiAiVG95b3RhIiwKICAgICAgICAibW9kZWwiOiAiQ29yb2xsYSIsCiAgICAgICAgInllYXIiOiAyMDIzLAogICAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogMiwKICAgICAgICAiYnJhbmQiOiAiSG9uZGEiLAogICAgICAgICJtb2RlbCI6ICJDaXZpYyIsCiAgICAgICAgInllYXIiOiAyMDIzLAogICAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgICB9LAogICAgICB7CiAgICAgICAgImlkIjogMywKICAgICAgICAiYnJhbmQiOiAiRm9yZCIsCiAgICAgICAgIm1vZGVsIjogIkV4cGxvcmVyIiwKICAgICAgICAieWVhciI6IDIwMjMsCiAgICAgICAgInR5cGUiOiAiU1VWIgogICAgICB9CiAgICBdLAogICAgInRvdGFsIjogMwogIH0sCiAgInByb2Nlc3NlZERhdGEiOiBbCiAgICB7CiAgICAgICJpZCI6IDEsCiAgICAgICJicmFuZCI6ICJUb3lvdGEiLAogICAgICAibW9kZWwiOiAiQ29yb2xsYSIsCiAgICAgICJ5ZWFyIjogMjAyMywKICAgICAgInR5cGUiOiAiU2VkYW4iCiAgICB9LAogICAgewogICAgICAiaWQiOiAyLAogICAgICAiYnJhbmQiOiAiSG9uZGEiLAogICAgICAibW9kZWwiOiAiQ2l2aWMiLAogICAgICAieWVhciI6IDIwMjMsCiAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgfSwKICAgIHsKICAgICAgImlkIjogMywKICAgICAgImJyYW5kIjogIkZvcmQiLAogICAgICAibW9kZWwiOiAiRXhwbG9yZXIiLAogICAgICAieWVhciI6IDIwMjMsCiAgICAgICJ0eXBlIjogIlNVViIKICAgIH0KICBdCn0=",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "Then ",
+            "line": 41,
+            "name": "the response status should be 200",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:118"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 1533100
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 42,
+            "name": "the response should contain cars data",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:130"
+            },
+            "result": {
+              "status": "passed",
+              "duration": 4663999
+            },
+            "embeddings": [
+              {
+                "data": "ewogICJ0b3RhbENhcnMiOiAzLAogICJzYW1wbGVDYXJzIjogWwogICAgewogICAgICAiaWQiOiAxLAogICAgICAiYnJhbmQiOiAiVG95b3RhIiwKICAgICAgIm1vZGVsIjogIkNvcm9sbGEiLAogICAgICAieWVhciI6IDIwMjMsCiAgICAgICJ0eXBlIjogIlNlZGFuIgogICAgfSwKICAgIHsKICAgICAgImlkIjogMiwKICAgICAgImJyYW5kIjogIkhvbmRhIiwKICAgICAgIm1vZGVsIjogIkNpdmljIiwKICAgICAgInllYXIiOiAyMDIzLAogICAgICAidHlwZSI6ICJTZWRhbiIKICAgIH0sCiAgICB7CiAgICAgICJpZCI6IDMsCiAgICAgICJicmFuZCI6ICJGb3JkIiwKICAgICAgIm1vZGVsIjogIkV4cGxvcmVyIiwKICAgICAgInllYXIiOiAyMDIzLAogICAgICAidHlwZSI6ICJTVVYiCiAgICB9CiAgXSwKICAiYWxsQ2Fyc0JyYW5kcyI6IFsKICAgICJUb3lvdGEiLAogICAgIkhvbmRhIiwKICAgICJGb3JkIgogIF0sCiAgInRpbWVzdGFtcCI6ICIyMDI2LTAxLTIzVDAzOjQwOjU0LjQyM1oiCn0=",
+                "mime_type": "application/json"
+              }
+            ]
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 43,
+            "name": "the cars data should be valid",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:152"
+            },
+            "result": {
+              "status": "failed",
+              "duration": 493100,
+              "error_message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at Proxy.<anonymous> (C:\\Users\\hansie.maphanga\\OneDrive - Investec\\Documents\\personalDocs\\StructureITTestAutomationAssessmentProject\\node_modules\\playwright\\lib\\matchers\\expect.js:224:24)\n    at AllureCucumberWorld.<anonymous> (C:\\Users\\hansie.maphanga\\OneDrive - Investec\\Documents\\personalDocs\\StructureITTestAutomationAssessmentProject\\src\\api\\stepDefinitions\\carsApiSteps.js:166:19)"
+            }
+          },
+          {
+            "arguments": [],
+            "keyword": "And ",
+            "line": 44,
+            "name": "each car should have required fields",
+            "match": {
+              "location": "src\\api\\stepDefinitions\\carsApiSteps.js:196"
+            },
+            "result": {
+              "status": "skipped",
+              "duration": 0
+            }
+          },
+          {
+            "keyword": "After",
+            "hidden": true,
+            "result": {
+              "status": "passed",
+              "duration": 227800
+            }
+          }
+        ],
+        "tags": [
+          {
+            "name": "@api",
+            "line": 1
+          },
+          {
+            "name": "@api-cars",
+            "line": 1
+          },
+          {
+            "name": "@comprehensive",
+            "line": 37
+          },
+          {
+            "name": "@get",
+            "line": 37
+          }
+        ],
+        "type": "scenario"
+      }
+    ],
+    "id": "cars-api-testing",
+    "line": 2,
+    "keyword": "Feature",
+    "name": "Cars API Testing",
+    "tags": [
+      {
+        "name": "@api",
+        "line": 1
+      },
+      {
+        "name": "@api-cars",
+        "line": 1
+      }
+    ],
+    "uri": "features\\api\\carsApi.feature"
+  }
+]

@@ -1,6 +1,6 @@
-const { expect } = require('@playwright/test')
-const { logger } = require('../../utils/logger.js')
-const { endpoints } = require('../../config/endpoints.js')
+const { expect } = require('@playwright/test');
+const { logger } = require('../../utils/logger.js');
+const { endpoints } = require('../../config/endpoints.js');
 
 /**
  * Base Page Object class that provides common functionality for all page objects
@@ -10,9 +10,9 @@ class BasePage {
    * @param {import('@playwright/test').Page} page - Playwright page instance
    */
   constructor(page) {
-    this.page = page
-    this.timeout = 30000
-    this.endpoints = endpoints
+    this.page = page;
+    this.timeout = 30000;
+    this.endpoints = endpoints;
   }
 
   /**
@@ -22,15 +22,15 @@ class BasePage {
   async navigateTo(urlOrEndpoint) {
     try {
       // Check if it's a full URL or a relative endpoint
-      const isFullUrl = urlOrEndpoint.startsWith('http')
-      const targetUrl = isFullUrl ? urlOrEndpoint : urlOrEndpoint
+      const isFullUrl = urlOrEndpoint.startsWith('http');
+      const targetUrl = isFullUrl ? urlOrEndpoint : urlOrEndpoint;
 
-      await this.page.goto(targetUrl)
-      logger.info(`Navigated to: ${targetUrl}`)
-      await this.page.waitForLoadState('domcontentloaded')
+      await this.page.goto(targetUrl);
+      logger.info(`Navigated to: ${targetUrl}`);
+      await this.page.waitForLoadState('domcontentloaded');
     } catch (error) {
-      logger.error(`Failed to navigate to ${urlOrEndpoint}: ${error.message}`)
-      throw error
+      logger.error(`Failed to navigate to ${urlOrEndpoint}: ${error.message}`);
+      throw error;
     }
   }
 
@@ -40,12 +40,12 @@ class BasePage {
    */
   async navigateToEndpoint(endpointKey) {
     if (!this.endpoints.web[endpointKey]) {
-      throw new Error(`Endpoint '${endpointKey}' not found in endpoints configuration`)
+      throw new Error(`Endpoint '${endpointKey}' not found in endpoints configuration`);
     }
 
-    const endpoint = this.endpoints.web[endpointKey]
-    await this.navigateTo(endpoint)
-    logger.info(`Navigated to endpoint: ${endpointKey} (${endpoint})`)
+    const endpoint = this.endpoints.web[endpointKey];
+    await this.navigateTo(endpoint);
+    logger.info(`Navigated to endpoint: ${endpointKey} (${endpoint})`);
   }
 
   /**
@@ -55,11 +55,11 @@ class BasePage {
    */
   async waitForElement(selector, timeout = this.timeout) {
     try {
-      await this.page.waitForSelector(selector, { state: 'visible', timeout })
-      logger.info(`Element ${selector} is visible`)
+      await this.page.waitForSelector(selector, { state: 'visible', timeout });
+      logger.info(`Element ${selector} is visible`);
     } catch (error) {
-      logger.error(`Element ${selector} not visible within ${timeout}ms: ${error.message}`)
-      throw error
+      logger.error(`Element ${selector} not visible within ${timeout}ms: ${error.message}`);
+      throw error;
     }
   }
 
@@ -69,12 +69,12 @@ class BasePage {
    */
   async clickElement(selector) {
     try {
-      await this.waitForElement(selector)
-      await this.page.click(selector)
-      logger.info(`Clicked on element: ${selector}`)
+      await this.waitForElement(selector);
+      await this.page.click(selector);
+      logger.info(`Clicked on element: ${selector}`);
     } catch (error) {
-      logger.error(`Failed to click element ${selector}: ${error.message}`)
-      throw error
+      logger.error(`Failed to click element ${selector}: ${error.message}`);
+      throw error;
     }
   }
 
@@ -86,15 +86,15 @@ class BasePage {
    */
   async enterText(selector, text, clear = true) {
     try {
-      await this.waitForElement(selector)
+      await this.waitForElement(selector);
       if (clear) {
-        await this.page.fill(selector, '')
+        await this.page.fill(selector, '');
       }
-      await this.page.type(selector, text)
-      logger.info(`Entered text "${text}" into element: ${selector}`)
+      await this.page.type(selector, text);
+      logger.info(`Entered text "${text}" into element: ${selector}`);
     } catch (error) {
-      logger.error(`Failed to enter text into ${selector}: ${error.message}`)
-      throw error
+      logger.error(`Failed to enter text into ${selector}: ${error.message}`);
+      throw error;
     }
   }
 
@@ -105,13 +105,13 @@ class BasePage {
    */
   async getElementText(selector) {
     try {
-      await this.waitForElement(selector)
-      const text = await this.page.textContent(selector)
-      logger.info(`Got text "${text}" from element: ${selector}`)
-      return text.trim()
+      await this.waitForElement(selector);
+      const text = await this.page.textContent(selector);
+      logger.info(`Got text "${text}" from element: ${selector}`);
+      return text.trim();
     } catch (error) {
-      logger.error(`Failed to get text from ${selector}: ${error.message}`)
-      throw error
+      logger.error(`Failed to get text from ${selector}: ${error.message}`);
+      throw error;
     }
   }
 
@@ -122,13 +122,13 @@ class BasePage {
    */
   async isElementVisible(selector) {
     try {
-      const element = this.page.locator(selector)
-      const isVisible = await element.isVisible()
-      logger.info(`Element ${selector} visibility: ${isVisible}`)
-      return isVisible
+      const element = this.page.locator(selector);
+      const isVisible = await element.isVisible();
+      logger.info(`Element ${selector} visibility: ${isVisible}`);
+      return isVisible;
     } catch (error) {
-      logger.error(`Failed to check visibility of ${selector}: ${error.message}`)
-      return false
+      logger.error(`Failed to check visibility of ${selector}: ${error.message}`);
+      return false;
     }
   }
 
@@ -141,10 +141,10 @@ class BasePage {
       await this.page.screenshot({
         path: `reports/screenshots/${filename}`,
         fullPage: true
-      })
-      logger.info(`Screenshot saved: ${filename}`)
+      });
+      logger.info(`Screenshot saved: ${filename}`);
     } catch (error) {
-      logger.error(`Failed to take screenshot: ${error.message}`)
+      logger.error(`Failed to take screenshot: ${error.message}`);
     }
   }
 
@@ -154,11 +154,11 @@ class BasePage {
   async waitForPageLoad() {
     try {
       // Use domcontentloaded instead of networkidle for better reliability
-      await this.page.waitForLoadState('domcontentloaded')
-      logger.info('Page loaded completely')
+      await this.page.waitForLoadState('domcontentloaded');
+      logger.info('Page loaded completely');
     } catch (error) {
-      logger.error(`Page load timeout: ${error.message}`)
-      throw error
+      logger.error(`Page load timeout: ${error.message}`);
+      throw error;
     }
   }
 
@@ -168,12 +168,12 @@ class BasePage {
    */
   async getPageTitle() {
     try {
-      const title = await this.page.title()
-      logger.info(`Page title: ${title}`)
-      return title
+      const title = await this.page.title();
+      logger.info(`Page title: ${title}`);
+      return title;
     } catch (error) {
-      logger.error(`Failed to get page title: ${error.message}`)
-      throw error
+      logger.error(`Failed to get page title: ${error.message}`);
+      throw error;
     }
   }
 
@@ -182,9 +182,9 @@ class BasePage {
    * @param {string} expectedTitle - Expected title text
    */
   async verifyPageTitle(expectedTitle) {
-    const actualTitle = await this.getPageTitle()
-    expect(actualTitle).toContain(expectedTitle)
-    logger.info(`Page title verification successful: ${actualTitle} contains ${expectedTitle}`)
+    const actualTitle = await this.getPageTitle();
+    expect(actualTitle).toContain(expectedTitle);
+    logger.info(`Page title verification successful: ${actualTitle} contains ${expectedTitle}`);
   }
 
   /**
@@ -193,11 +193,11 @@ class BasePage {
    */
   async scrollToElement(selector) {
     try {
-      await this.page.locator(selector).scrollIntoViewIfNeeded()
-      logger.info(`Scrolled to element: ${selector}`)
+      await this.page.locator(selector).scrollIntoViewIfNeeded();
+      logger.info(`Scrolled to element: ${selector}`);
     } catch (error) {
-      logger.error(`Failed to scroll to element ${selector}: ${error.message}`)
-      throw error
+      logger.error(`Failed to scroll to element ${selector}: ${error.message}`);
+      throw error;
     }
   }
 
@@ -209,18 +209,18 @@ class BasePage {
   async handleDialog(action = 'accept', text = '') {
     this.page.on('dialog', async dialog => {
       try {
-        logger.info(`Dialog type: ${dialog.type()}, message: ${dialog.message()}`)
+        logger.info(`Dialog type: ${dialog.type()}, message: ${dialog.message()}`);
         if (action === 'accept') {
-          await dialog.accept(text)
+          await dialog.accept(text);
         } else {
-          await dialog.dismiss()
+          await dialog.dismiss();
         }
-        logger.info(`Dialog ${action}ed`)
+        logger.info(`Dialog ${action}ed`);
       } catch (error) {
-        logger.error(`Failed to handle dialog: ${error.message}`)
+        logger.error(`Failed to handle dialog: ${error.message}`);
       }
-    })
+    });
   }
 }
 
-module.exports = { BasePage }
+module.exports = { BasePage };
