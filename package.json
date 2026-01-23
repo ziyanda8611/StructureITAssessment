@@ -12,7 +12,7 @@
     "test:api:echo": "npm run clean:allure && cucumber-js --profile echo --tags \"@api and @echo\"",
     "test:api:cars": "npm run clean:allure && cucumber-js --profile cars --tags \"@api and @api-cars\"",
     "test:api:echo:no-clean": "NODE_OPTIONS= cucumber-js --profile echo --tags '@api and @echo'",
-    "test:api:cars:no-clean": "NODE_OPTIONS= cucumber-js --profile cars --tags '@api and @api-cars'",,
+    "test:api:cars:no-clean": "NODE_OPTIONS= cucumber-js --profile cars --tags '@api and @api-cars'",
     "test:ui:all": "NODE_OPTIONS= npm run clean:allure && NODE_OPTIONS= npm run test:ui:practice:no-clean && NODE_OPTIONS= npm run test:ui:cars:no-clean",
     "test:ui:all:no-clean": "NODE_OPTIONS= npm run test:ui:practice:no-clean && NODE_OPTIONS= npm run test:ui:cars:no-clean",
     "test:ui:all:report": "npm run test:ui:all && npm run allure:open",
