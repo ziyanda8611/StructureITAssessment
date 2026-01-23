@@ -14,6 +14,7 @@ class EchoApiSteps {
     this.responseTime = null;
     this.requestStartTime = null;
     this.requestBody = null;
+    this.originalMessage = null;
   }
 
   initialize() {
@@ -28,6 +29,7 @@ class EchoApiSteps {
     this.responseTime = null;
     this.requestStartTime = null;
     this.requestBody = null;
+    this.originalMessage = null;
   }
 
   measureResponseTime(startTime) {
@@ -74,9 +76,12 @@ Given('the Echo API client is initialized', function () {
 When('I send a POST request to {string} with message {string}', async function (endpoint, message) {
   echoApiSteps.requestStartTime = Date.now();
 
+  // Store the original message for validation
+  echoApiSteps.originalMessage = message;
+  
   // Construct the JSON body internally
   echoApiSteps.requestBody = { message: message };
-  logger.info('Constructed request body:', echoApiSteps.requestBody);
+  logger.info(`Constructed request body: ${message}`);
 
   if (endpoint === '/api/echo') {
     echoApiSteps.response = await echoApiSteps.echoApiClient.echo(echoApiSteps.requestBody);
@@ -112,7 +117,7 @@ When('I send a POST request to {string} with message {string}', async function (
 });
 
 // Then steps
-Then('the response status should be {int}', function (expectedStatus) {
+Then('the echo response status should be {int}', function (expectedStatus) {
   expect(echoApiSteps.response).toBeDefined();
   expect(echoApiSteps.response.status).toBe(expectedStatus);
   logger.info(`Echo API response status verified: ${expectedStatus}`);
@@ -120,14 +125,14 @@ Then('the response status should be {int}', function (expectedStatus) {
 
 Then('the response should echo back the message', function () {
   expect(echoApiSteps.responseData).toBeDefined();
-  expect(echoApiSteps.requestBody).toBeDefined();
+  expect(echoApiSteps.originalMessage).toBeDefined();
 
   // Verify that the response contains a message field
   expect(echoApiSteps.responseData).toHaveProperty('message');
   expect(echoApiSteps.responseData.message).toBeDefined();
 
   // The API prefixes the input with "Hi " - verify that the response contains the original message
-  const originalMessage = echoApiSteps.requestBody.message;
+  const originalMessage = echoApiSteps.originalMessage;
   const expectedResponse = `Hi ${originalMessage}`;
   expect(echoApiSteps.responseData.message).toBe(expectedResponse);
 
