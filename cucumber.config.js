@@ -10,7 +10,8 @@ module.exports = {
     format: [
       '@cucumber/pretty-formatter',
       'json:reports/cucumber-report.json',
-      'html:reports/cucumber-report.html'
+      'html:reports/cucumber-report.html',
+      'allure-cucumberjs/reporter:allure-results/'
     ],
 
     // Tags to run/exclude
