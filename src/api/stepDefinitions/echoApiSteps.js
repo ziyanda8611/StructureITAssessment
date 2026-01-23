@@ -78,7 +78,7 @@ When('I send a POST request to {string} with message {string}', async function (
 
   // Store the original message for validation
   echoApiSteps.originalMessage = message;
-  
+
   // Construct the JSON body internally
   echoApiSteps.requestBody = { message: message };
   logger.info(`Constructed request body: ${message}`);

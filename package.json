@@ -4,6 +4,12 @@
   "description": "Playwright + Cucumber automation framework with POM pattern for UI and API testing",
   "main": "index.js",
   "scripts": {
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "code:quality": "npm run lint && npm run format:check",
+    "code:fix": "npm run lint:fix && npm run format",
     "test:all": "npm run clean:allure && npm run test:api:all:no-clean && npm run test:ui:all:no-clean",
     "test:all:report": "npm run test:all && npm run allure:open",
     "test:api:all": "npm run clean:allure && npm run test:api:echo:no-clean && npm run test:api:cars:no-clean",

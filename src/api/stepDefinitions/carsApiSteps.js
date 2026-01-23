@@ -172,12 +172,7 @@ Then('the cars data should be valid', function () {
   const validationDetails = {
     isValid: isValid,
     totalCarsValidated: carsApiSteps.responseData.length,
-    validationCriteria: [
-      'id is number',
-      'name is string',
-      'image is string',
-      'price is string'
-    ],
+    validationCriteria: ['id is number', 'name is string', 'image is string', 'price is string'],
     sampleValidation: carsApiSteps.responseData.slice(0, 3).map(car => ({
       id: car.id,
       name: car.name,
