@@ -1,18 +1,18 @@
-const axios = require('axios')
-const https = require('https')
-const { logger } = require('../../utils/logger.js')
+const axios = require('axios');
+const https = require('https');
+const { logger } = require('../../utils/logger.js');
 
 /**
  * Base API client class that provides common functionality for all API clients
  */
 class BaseApiClient {
   constructor(baseURL = process.env.API_BASE_URL) {
-    this.baseURL = baseURL
-    this.timeout = 30000
+    this.baseURL = baseURL;
+    this.timeout = 30000;
     this.headers = {
       'Content-Type': 'application/json',
       Accept: 'application/json'
-    }
+    };
 
     // Create axios instance with default config
     this.client = axios.create({
@@ -22,7 +22,7 @@ class BaseApiClient {
       httpsAgent: new https.Agent({
         rejectUnauthorized: false // Ignore self-signed certificate errors for testing
       })
-    })
+    });
 
     // Request interceptor for logging
     this.client.interceptors.request.use(
@@ -31,14 +31,14 @@ class BaseApiClient {
           data: config.data,
           params: config.params,
           headers: config.headers
-        })
-        return config
+        });
+        return config;
       },
       error => {
-        logger.error('API Request Error:', error)
-        return Promise.reject(error)
+        logger.error('API Request Error:', error);
+        return Promise.reject(error);
       }
-    )
+    );
 
     // Response interceptor for logging
     this.client.interceptors.response.use(
@@ -46,8 +46,8 @@ class BaseApiClient {
         logger.info(`API Response: ${response.status} ${response.statusText}`, {
           data: response.data,
           headers: response.headers
-        })
-        return response
+        });
+        return response;
       },
       error => {
         logger.error('API Response Error:', {
@@ -55,10 +55,10 @@ class BaseApiClient {
           statusText: error.response?.statusText,
           data: error.response?.data,
           message: error.message
-        })
-        return Promise.reject(error)
+        });
+        return Promise.reject(error);
       }
-    )
+    );
   }
 
   /**
@@ -67,18 +67,18 @@ class BaseApiClient {
    * @param {string} type - Token type (Bearer, Basic, etc.)
    */
   setAuthToken(token, type = 'Bearer') {
-    this.headers.Authorization = `${type} ${token}`
-    this.client.defaults.headers.common['Authorization'] = `${type} ${token}`
-    logger.info(`Authorization header set: ${type} ${token.substring(0, 10)}...`)
+    this.headers.Authorization = `${type} ${token}`;
+    this.client.defaults.headers.common['Authorization'] = `${type} ${token}`;
+    logger.info(`Authorization header set: ${type} ${token.substring(0, 10)}...`);
   }
 
   /**
    * Remove authorization header
    */
   removeAuthToken() {
-    delete this.headers.Authorization
-    delete this.client.defaults.headers.common['Authorization']
-    logger.info('Authorization header removed')
+    delete this.headers.Authorization;
+    delete this.client.defaults.headers.common['Authorization'];
+    logger.info('Authorization header removed');
   }
 
   /**
@@ -86,9 +86,9 @@ class BaseApiClient {
    * @param {Object} headers - Headers object
    */
   setHeaders(headers) {
-    this.headers = { ...this.headers, ...headers }
-    this.client.defaults.headers = { ...this.client.defaults.headers, ...headers }
-    logger.info('Custom headers set:', headers)
+    this.headers = { ...this.headers, ...headers };
+    this.client.defaults.headers = { ...this.client.defaults.headers, ...headers };
+    logger.info('Custom headers set:', headers);
   }
 
   /**
@@ -103,16 +103,16 @@ class BaseApiClient {
       const response = await this.client.get(endpoint, {
         params,
         ...config
-      })
+      });
       return {
         status: response.status,
         statusText: response.statusText,
         headers: response.headers,
         data: response.data
-      }
+      };
     } catch (error) {
-      this.handleError(error, 'GET', endpoint)
-      throw error
+      this.handleError(error, 'GET', endpoint);
+      throw error;
     }
   }
 
@@ -125,16 +125,16 @@ class BaseApiClient {
    */
   async post(endpoint, data = {}, config = {}) {
     try {
-      const response = await this.client.post(endpoint, data, config)
+      const response = await this.client.post(endpoint, data, config);
       return {
         status: response.status,
         statusText: response.statusText,
         headers: response.headers,
         data: response.data
-      }
+      };
     } catch (error) {
-      this.handleError(error, 'POST', endpoint)
-      throw error
+      this.handleError(error, 'POST', endpoint);
+      throw error;
     }
   }
 
@@ -147,16 +147,16 @@ class BaseApiClient {
    */
   async put(endpoint, data = {}, config = {}) {
     try {
-      const response = await this.client.put(endpoint, data, config)
+      const response = await this.client.put(endpoint, data, config);
       return {
         status: response.status,
         statusText: response.statusText,
         headers: response.headers,
         data: response.data
-      }
+      };
     } catch (error) {
-      this.handleError(error, 'PUT', endpoint)
-      throw error
+      this.handleError(error, 'PUT', endpoint);
+      throw error;
     }
   }
 
@@ -169,16 +169,16 @@ class BaseApiClient {
    */
   async patch(endpoint, data = {}, config = {}) {
     try {
-      const response = await this.client.patch(endpoint, data, config)
+      const response = await this.client.patch(endpoint, data, config);
       return {
         status: response.status,
         statusText: response.statusText,
         headers: response.headers,
         data: response.data
-      }
+      };
     } catch (error) {
-      this.handleError(error, 'PATCH', endpoint)
-      throw error
+      this.handleError(error, 'PATCH', endpoint);
+      throw error;
     }
   }
 
@@ -190,16 +190,16 @@ class BaseApiClient {
    */
   async delete(endpoint, config = {}) {
     try {
-      const response = await this.client.delete(endpoint, config)
+      const response = await this.client.delete(endpoint, config);
       return {
         status: response.status,
         statusText: response.statusText,
         headers: response.headers,
         data: response.data
-      }
+      };
     } catch (error) {
-      this.handleError(error, 'DELETE', endpoint)
-      throw error
+      this.handleError(error, 'DELETE', endpoint);
+      throw error;
     }
   }
 
@@ -217,9 +217,9 @@ class BaseApiClient {
       status: error.response?.status,
       statusText: error.response?.statusText,
       data: error.response?.data
-    }
+    };
 
-    logger.error(`API ${method} ${endpoint} failed:`, errorInfo)
+    logger.error(`API ${method} ${endpoint} failed:`, errorInfo);
   }
 
   /**
@@ -229,9 +229,9 @@ class BaseApiClient {
    */
   verifyStatus(response, expectedStatus) {
     if (response.status !== expectedStatus) {
-      throw new Error(`Expected status ${expectedStatus} but got ${response.status}`)
+      throw new Error(`Expected status ${expectedStatus} but got ${response.status}`);
     }
-    logger.info(`Status verification passed: ${response.status}`)
+    logger.info(`Status verification passed: ${response.status}`);
   }
 
   /**
@@ -241,11 +241,11 @@ class BaseApiClient {
    * @param {*} expectedValue - Expected value
    */
   verifyResponseProperty(response, property, expectedValue) {
-    const actualValue = this.getNestedProperty(response.data, property)
+    const actualValue = this.getNestedProperty(response.data, property);
     if (actualValue !== expectedValue) {
-      throw new Error(`Expected ${property} to be ${expectedValue} but got ${actualValue}`)
+      throw new Error(`Expected ${property} to be ${expectedValue} but got ${actualValue}`);
     }
-    logger.info(`Response property verification passed: ${property} = ${expectedValue}`)
+    logger.info(`Response property verification passed: ${property} = ${expectedValue}`);
   }
 
   /**
@@ -255,8 +255,8 @@ class BaseApiClient {
    * @returns {*} Property value
    */
   getNestedProperty(obj, path) {
-    return path.split('.').reduce((current, key) => current?.[key], obj)
+    return path.split('.').reduce((current, key) => current?.[key], obj);
   }
 }
 
-module.exports = { BaseApiClient }
+module.exports = { BaseApiClient };

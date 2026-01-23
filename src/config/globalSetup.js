@@ -1,43 +1,43 @@
-import { logger } from '../utils/logger.js'
-import { config } from './config.js'
+import { logger } from '../utils/logger.js';
+import { config } from './config.js';
 
 /**
  * Global setup for test execution
  * This runs once before all tests
  */
 export default async function globalSetup() {
-  logger.info('Starting global setup')
+  logger.info('Starting global setup');
 
   try {
     // Validate configuration
-    const validationErrors = config.validate()
+    const validationErrors = config.validate();
     if (validationErrors.length > 0) {
-      throw new Error(`Configuration validation failed: ${validationErrors.join(', ')}`)
+      throw new Error(`Configuration validation failed: ${validationErrors.join(', ')}`);
     }
 
     // Log configuration summary
-    logger.info('Test configuration:', config.getSummary())
+    logger.info('Test configuration:', config.getSummary());
 
     // Create necessary directories
-    await createDirectories()
+    await createDirectories();
 
     // Install browsers if needed
     if (!config.isCI()) {
-      await installBrowsers()
+      await installBrowsers();
     }
 
     // Verify API connectivity
-    await verifyApiConnectivity()
+    await verifyApiConnectivity();
 
     // Setup test data if needed
     if (config.useFakeData) {
-      await setupTestData()
+      await setupTestData();
     }
 
-    logger.info('Global setup completed successfully')
+    logger.info('Global setup completed successfully');
   } catch (error) {
-    logger.error('Global setup failed:', error)
-    throw error
+    logger.error('Global setup failed:', error);
+    throw error;
   }
 }
 
@@ -45,8 +45,8 @@ export default async function globalSetup() {
  * Create necessary directories
  */
 async function createDirectories() {
-  const fs = await import('fs')
-  const path = await import('path')
+  const fs = await import('fs');
+  const path = await import('path');
 
   const directories = [
     config.paths.reports,
@@ -54,12 +54,12 @@ async function createDirectories() {
     config.paths.logs,
     path.resolve(config.paths.reports, 'videos'),
     path.resolve(config.paths.reports, 'traces')
-  ]
+  ];
 
   for (const dir of directories) {
     if (!fs.existsSync(dir)) {
-      fs.mkdirSync(dir, { recursive: true })
-      logger.info(`Created directory: ${dir}`)
+      fs.mkdirSync(dir, { recursive: true });
+      logger.info(`Created directory: ${dir}`);
     }
   }
 }
@@ -69,13 +69,13 @@ async function createDirectories() {
  */
 async function installBrowsers() {
   try {
-    logger.info('Installing browsers...')
+    logger.info('Installing browsers...');
 
     // This is a placeholder - actual browser installation
     // would be handled by Playwright's install command
-    logger.info('Browsers are available')
+    logger.info('Browsers are available');
   } catch (error) {
-    logger.warn('Browser installation check failed:', error.message)
+    logger.warn('Browser installation check failed:', error.message);
   }
 }
 
@@ -87,16 +87,16 @@ async function verifyApiConnectivity() {
     const response = await fetch(`${config.apiBaseUrl}/health`, {
       method: 'GET',
       timeout: 5000
-    })
+    });
 
     if (response.ok) {
-      logger.info('API connectivity verified')
+      logger.info('API connectivity verified');
     } else {
-      logger.warn(`API health check returned status: ${response.status}`)
+      logger.warn(`API health check returned status: ${response.status}`);
     }
   } catch (error) {
-    logger.warn('API connectivity check failed:', error.message)
-    logger.info('Continuing without API verification - tests may fail if API is unavailable')
+    logger.warn('API connectivity check failed:', error.message);
+    logger.info('Continuing without API verification - tests may fail if API is unavailable');
   }
 }
 
@@ -105,7 +105,7 @@ async function verifyApiConnectivity() {
  */
 async function setupTestData() {
   try {
-    logger.info('Setting up test data...')
+    logger.info('Setting up test data...');
 
     // This is where you would create/reset test data
     // For example:
@@ -113,8 +113,8 @@ async function setupTestData() {
     // - Setup test database
     // - Prepare test files
 
-    logger.info('Test data setup completed')
+    logger.info('Test data setup completed');
   } catch (error) {
-    logger.warn('Test data setup failed:', error.message)
+    logger.warn('Test data setup failed:', error.message);
   }
 }
