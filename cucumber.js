@@ -38,6 +38,12 @@ module.exports = {
       }
     }
   },
+  'api-safe': {
+    paths: ['features/api/**/*.feature'],
+    require: ['src/api/stepDefinitions/*.js', 'src/api/clients/**/*.js', 'src/utils/logger.js'],
+    format: ['progress', 'json:allure-results/results.json'],
+    timeout: 30000
+  },
   cars: {
     paths: ['features/api/carsApi.feature'],
     require: [

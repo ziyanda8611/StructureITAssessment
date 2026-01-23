@@ -42,7 +42,10 @@
     "allure:generate": "allure generate allure-results --clean -o allure-report",
     "allure:open": "npm run allure:generate && allure open allure-report",
     "allure:report": "npm run allure:generate && echo Report generated at: allure-report/index.html",
-    "test:report": "npm run test:all && npm run allure:report",
+    "test:api:all:safe": "npm run clean:allure && npm run test:api:echo:safe && npm run test:api:cars:safe",
+    "test:api:echo:safe": "cucumber-js --profile api-safe --tags \"@api and @echo\"",
+    "test:api:cars:safe": "cucumber-js --profile api-safe --tags \"@api and @api-cars\"",
+    "test:report:safe": "npm run test:api:all:safe && npm run allure:report",
     "clean:allure": "rimraf allure-results",
     "install:browsers": "npx playwright install"
   },
