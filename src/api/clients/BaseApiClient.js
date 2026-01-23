@@ -137,7 +137,7 @@ class BaseApiClient {
     for (let attempt = 1; attempt <= maxRetries; attempt++) {
       try {
         let response
-        
+
         switch (method.toUpperCase()) {
           case 'GET':
             response = await this.client.get(endpoint, config)
@@ -167,19 +167,22 @@ class BaseApiClient {
       } catch (error) {
         const isLastAttempt = attempt === maxRetries
         const shouldRetry = this.shouldRetry(error, attempt)
-        
+
         if (isLastAttempt || !shouldRetry) {
           this.handleError(error, method, endpoint)
           throw error
         }
 
         const delay = this.calculateRetryDelay(attempt)
-        logger.warn(`Request failed (attempt ${attempt}/${maxRetries}), retrying in ${delay}ms...`, {
-          endpoint,
-          method,
-          error: error.message
-        })
-        
+        logger.warn(
+          `Request failed (attempt ${attempt}/${maxRetries}), retrying in ${delay}ms...`,
+          {
+            endpoint,
+            method,
+            error: error.message
+          }
+        )
+
         await this.delay(delay)
       }
     }
@@ -196,22 +199,26 @@ class BaseApiClient {
     if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
       return true
     }
-    
+
     // Retry on network errors
-    if (error.code === 'ECONNRESET' || error.code === 'ENOTFOUND' || error.code === 'ECONNREFUSED') {
+    if (
+      error.code === 'ECONNRESET' ||
+      error.code === 'ENOTFOUND' ||
+      error.code === 'ECONNREFUSED'
+    ) {
       return true
     }
-    
+
     // Retry on 5xx server errors
     if (error.response && error.response.status >= 500) {
       return true
     }
-    
+
     // Retry on 429 (rate limiting)
     if (error.response && error.response.status === 429) {
       return true
     }
-    
+
     return false
   }
 

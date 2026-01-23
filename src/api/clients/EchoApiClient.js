@@ -39,14 +39,17 @@ class EchoApiClient extends BaseApiClient {
       }
     } catch (error) {
       logger.error('Error sending echo request:', error.message)
-      
+
       // Fallback to mock data if external API is unavailable
-      if (error.code === 'ECONNABORTED' || error.message.includes('timeout') || 
-          (error.response && [503, 502, 500].includes(error.response.status))) {
+      if (
+        error.code === 'ECONNABORTED' ||
+        error.message.includes('timeout') ||
+        (error.response && [503, 502, 500].includes(error.response.status))
+      ) {
         logger.warn('External API unavailable, falling back to mock data')
         return this.getMockEchoResponse(data)
       }
-      
+
       return {
         status: error.response?.status || 500,
         error: error.response?.data || { message: error.message },

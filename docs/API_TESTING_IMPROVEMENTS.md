@@ -5,11 +5,13 @@ This document outlines the improvements made to enhance API testing reliability 
 ## Changes Made
 
 ### 1. Enhanced Timeout Configuration
+
 - Increased API timeout from 30 seconds to 60 seconds
 - Increased request timeout from 10 seconds to 20 seconds
 - Updated configuration in `src/config/config.js`
 
 ### 2. Implemented Exponential Backoff Retry Mechanism
+
 - Added retry logic to `BaseApiClient.js` with exponential backoff
 - Retry attempts: up to 3 retries with delays of 1s → 2s → 4s → 8s (max 10s)
 - Automatic retry on:
@@ -19,6 +21,7 @@ This document outlines the improvements made to enhance API testing reliability 
   - Connection refused errors
 
 ### 3. Mock API Fallback System
+
 - Added mock data support for reliable CI/CD testing
 - Fallback triggers:
   - When `CI=true` environment variable is set
@@ -29,6 +32,7 @@ This document outlines the improvements made to enhance API testing reliability 
   - `CarsApiClient.js` - Returns sample car data
 
 ### 4. Updated CI/CD Configuration
+
 - Modified `.github/workflows/ci.yml` to enable mock mode
 - Added environment variables:
   - `MOCK_API=true` for reliable testing
@@ -37,23 +41,27 @@ This document outlines the improvements made to enhance API testing reliability 
 ## How It Works
 
 ### Normal Operation
+
 1. API calls go to the external service
 2. If successful, returns real data
 3. If external service fails, retry mechanism activates
 4. After retries fail, fallback to mock data
 
 ### CI/CD Environment
+
 1. Mock mode is automatically enabled
 2. All API calls return mock data
 3. Tests run consistently regardless of external service status
 
 ### Environment Variables
+
 - `MOCK_API=true`: Forces mock mode for all API calls
 - `CI=true`: Enables CI-specific behaviors including mock fallbacks
 
 ## Testing
 
 To test the mock functionality locally:
+
 ```bash
 # Set environment variables and run tests
 $env:MOCK_API="true"
