@@ -1,8 +1,8 @@
-import { defineConfig, devices } from '@playwright/test';
-import dotenv from 'dotenv';
+import { defineConfig, devices } from '@playwright/test'
+import dotenv from 'dotenv'
 
 // Load environment variables
-dotenv.config();
+dotenv.config()
 
 /**
  * Playwright configuration for test automation
@@ -86,14 +86,17 @@ export default defineConfig({
   ],
 
   /* Run your local dev server before starting the tests */
-  webServer: process.env.START_LOCAL_SERVER === 'true' ? {
-    command: 'npm run start',
-    url: 'http://127.0.0.1:3000',
-    reuseExistingServer: !process.env.CI,
-    timeout: 120 * 1000
-  } : undefined,
+  webServer:
+    process.env.START_LOCAL_SERVER === 'true'
+      ? {
+          command: 'npm run start',
+          url: 'http://127.0.0.1:3000',
+          reuseExistingServer: !process.env.CI,
+          timeout: 120 * 1000
+        }
+      : undefined,
 
   /* Global setup and teardown */
   globalSetup: './src/config/globalSetup.js',
   globalTeardown: './src/config/globalTeardown.js'
-});
+})

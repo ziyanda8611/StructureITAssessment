@@ -10,112 +10,112 @@ jobs:
   comprehensive-tests:
     name: Comprehensive Test Suite
     runs-on: ubuntu-latest
-    
+
     strategy:
       fail-fast: false
       matrix:
         browser: [chromium, firefox, webkit]
-    
+
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '18'
-        cache: 'npm'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
 
-    - name: Install dependencies
-      run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-    - name: Install Playwright browsers
-      run: npx playwright install --with-deps
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
 
-    - name: Run API Tests
-      run: npm run test:api:all
-      env:
-        NODE_OPTIONS: ''
+      - name: Run API Tests
+        run: npm run test:api:all
+        env:
+          NODE_OPTIONS: ''
 
-    - name: Run UI Tests on ${{ matrix.browser }}
-      run: npm run test:ui:all
-      env:
-        NODE_OPTIONS: ''
-        HEADLESS: 'true'
-        BROWSER: ${{ matrix.browser }}
+      - name: Run UI Tests on ${{ matrix.browser }}
+        run: npm run test:ui:all
+        env:
+          NODE_OPTIONS: ''
+          HEADLESS: 'true'
+          BROWSER: ${{ matrix.browser }}
 
-    - name: Generate Test Report
-      if: always()
-      run: npm run allure:generate
+      - name: Generate Test Report
+        if: always()
+        run: npm run allure:generate
 
-    - name: Upload Test Results for ${{ matrix.browser }}
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: nightly-test-results-${{ matrix.browser }}
-        path: |
-          allure-results/
-          allure-report/
-          reports/
-          playwright-report/
-        retention-days: 30
+      - name: Upload Test Results for ${{ matrix.browser }}
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: nightly-test-results-${{ matrix.browser }}
+          path: |
+            allure-results/
+            allure-report/
+            reports/
+            playwright-report/
+          retention-days: 30
 
   performance-tests:
     name: Performance Tests
     runs-on: ubuntu-latest
-    
+
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-    - name: Setup Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: '18'
-        cache: 'npm'
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '18'
+          cache: 'npm'
 
-    - name: Install dependencies
-      run: npm ci
+      - name: Install dependencies
+        run: npm ci
 
-    - name: Install Playwright browsers
-      run: npx playwright install --with-deps
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
 
-    - name: Run Performance Tests
-      run: |
-        # Run tests multiple times to check for performance consistency
-        for i in {1..3}; do
-          echo "Performance test run $i"
-          time npm run test:api:all
-        done
-      env:
-        NODE_OPTIONS: ''
+      - name: Run Performance Tests
+        run: |
+          # Run tests multiple times to check for performance consistency
+          for i in {1..3}; do
+            echo "Performance test run $i"
+            time npm run test:api:all
+          done
+        env:
+          NODE_OPTIONS: ''
 
-    - name: Upload Performance Results
-      if: always()
-      uses: actions/upload-artifact@v4
-      with:
-        name: performance-test-results
-        path: |
-          allure-results/
-          allure-report/
-        retention-days: 30
+      - name: Upload Performance Results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-test-results
+          path: |
+            allure-results/
+            allure-report/
+          retention-days: 30
 
   notify-results:
     name: Notify Results
     runs-on: ubuntu-latest
     needs: [comprehensive-tests, performance-tests]
     if: always()
-    
+
     steps:
-    - name: Create Nightly Summary
-      run: |
-        echo "# 🌙 Nightly Test Suite Summary" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "## Test Results" >> $GITHUB_STEP_SUMMARY
-        echo "- **Comprehensive Tests**: ${{ needs.comprehensive-tests.result }}" >> $GITHUB_STEP_SUMMARY
-        echo "- **Performance Tests**: ${{ needs.performance-tests.result }}" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "## Browser Coverage" >> $GITHUB_STEP_SUMMARY
-        echo "- Chromium, Firefox, and WebKit tested" >> $GITHUB_STEP_SUMMARY
-        echo "" >> $GITHUB_STEP_SUMMARY
-        echo "**Date**: $(date)" >> $GITHUB_STEP_SUMMARY
+      - name: Create Nightly Summary
+        run: |
+          echo "# 🌙 Nightly Test Suite Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "## Test Results" >> $GITHUB_STEP_SUMMARY
+          echo "- **Comprehensive Tests**: ${{ needs.comprehensive-tests.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "- **Performance Tests**: ${{ needs.performance-tests.result }}" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "## Browser Coverage" >> $GITHUB_STEP_SUMMARY
+          echo "- Chromium, Firefox, and WebKit tested" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          echo "**Date**: $(date)" >> $GITHUB_STEP_SUMMARY

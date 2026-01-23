@@ -4,10 +4,7 @@ module.exports = {
     features: ['./features/**/*.feature'],
 
     // Step definitions location
-    require: [
-      './hooks/**/*.js',
-      './src/**/*.js'
-    ],
+    require: ['./hooks/**/*.js', './src/**/*.js'],
 
     // Formatters for reporting
     format: [
@@ -76,4 +73,4 @@ module.exports = {
       }
     }
   }
-};
+}

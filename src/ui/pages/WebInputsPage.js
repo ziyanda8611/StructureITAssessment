@@ -1,24 +1,24 @@
-const { BasePage } = require('./BasePage');
-const { TestDataGenerator } = require('../../utils/testDataGenerator');
-const { CommonUtils } = require('../../utils/commonUtils');
-const ScreenshotHelper = require('../../utils/screenshotHelper');
-const AllureHelper = require('../../utils/allureHelper');
+const { BasePage } = require('./BasePage')
+const { TestDataGenerator } = require('../../utils/testDataGenerator')
+const { CommonUtils } = require('../../utils/commonUtils')
+const ScreenshotHelper = require('../../utils/screenshotHelper')
+const AllureHelper = require('../../utils/allureHelper')
 // const { logger } = require('../../utils/logger');
-const { expect } = require('@playwright/test');
+const { expect } = require('@playwright/test')
 
 // Simple console logger for now
 const logger = {
-  info: (msg) => console.log(`[INFO] ${msg}`),
-  error: (msg) => console.error(`[ERROR] ${msg}`),
-  warn: (msg) => console.warn(`[WARN] ${msg}`)
-};
+  info: msg => console.log(`[INFO] ${msg}`),
+  error: msg => console.error(`[ERROR] ${msg}`),
+  warn: msg => console.warn(`[WARN] ${msg}`)
+}
 
 /**
  * Web Inputs Form Page Object
  */
 class WebInputsPage extends BasePage {
   constructor(page) {
-    super(page);
+    super(page)
 
     // Page elements selectors
     this.selectors = {
@@ -34,27 +34,27 @@ class WebInputsPage extends BasePage {
       outputPassword: '#output-password',
       outputDate: '#output-date',
       clearOutputsButton: '#btn-clear-inputs' // The actual button clears inputs not outputs
-    };
+    }
 
     // Store form data for verification
-    this.formData = {};
+    this.formData = {}
   }
 
   /**
    * Navigate to Web Inputs page using endpoint
    */
   async navigateTo() {
-    await super.navigateToEndpoint('inputs');
-    await this.waitForWebInputsPageLoad();
+    await super.navigateToEndpoint('inputs')
+    await this.waitForWebInputsPageLoad()
   }
 
   /**
    * Wait for Web Inputs page to load
    */
   async waitForWebInputsPageLoad() {
-    await this.waitForPageLoad();
-    await this.waitForElement(this.selectors.numberInput);
-    await this.waitForElement(this.selectors.displayInputsButton);
+    await this.waitForPageLoad()
+    await this.waitForElement(this.selectors.numberInput)
+    await this.waitForElement(this.selectors.displayInputsButton)
   }
 
   /**
@@ -66,18 +66,18 @@ class WebInputsPage extends BasePage {
       text: TestDataGenerator.generateField('text', { count: 3 }),
       password: TestDataGenerator.generateField('password', { length: 10 }),
       date: this.generateRandomDate()
-    };
-    return this.formData;
+    }
+    return this.formData
   }
 
   /**
    * Generate random date in YYYY-MM-DD format
    */
   generateRandomDate() {
-    const start = new Date(2020, 0, 1);
-    const end = new Date(2025, 11, 31);
-    const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()));
-    return CommonUtils.formatDate(date, 'YYYY-MM-DD');
+    const start = new Date(2020, 0, 1)
+    const end = new Date(2025, 11, 31)
+    const date = new Date(start.getTime() + Math.random() * (end.getTime() - start.getTime()))
+    return CommonUtils.formatDate(date, 'YYYY-MM-DD')
   }
 
   /**
@@ -85,10 +85,10 @@ class WebInputsPage extends BasePage {
    * @param {number} number - Number to enter
    */
   async enterNumber(number) {
-    await this.waitForElement(this.selectors.numberInput);
-    await this.page.fill(this.selectors.numberInput, '');
-    await this.page.type(this.selectors.numberInput, number.toString());
-    logger.info(`Entered number: ${number}`);
+    await this.waitForElement(this.selectors.numberInput)
+    await this.page.fill(this.selectors.numberInput, '')
+    await this.page.type(this.selectors.numberInput, number.toString())
+    logger.info(`Entered number: ${number}`)
   }
 
   /**
@@ -96,10 +96,10 @@ class WebInputsPage extends BasePage {
    * @param {string} text - Text to enter
    */
   async enterText(text) {
-    await this.waitForElement(this.selectors.textInput);
-    await this.page.fill(this.selectors.textInput, '');
-    await this.page.type(this.selectors.textInput, text);
-    logger.info(`Entered text: ${text}`);
+    await this.waitForElement(this.selectors.textInput)
+    await this.page.fill(this.selectors.textInput, '')
+    await this.page.type(this.selectors.textInput, text)
+    logger.info(`Entered text: ${text}`)
   }
 
   /**
@@ -107,10 +107,10 @@ class WebInputsPage extends BasePage {
    * @param {string} password - Password to enter
    */
   async enterPassword(password) {
-    await this.waitForElement(this.selectors.passwordInput);
-    await this.page.fill(this.selectors.passwordInput, '');
-    await this.page.type(this.selectors.passwordInput, password);
-    logger.info(`Entered password: ${password}`);
+    await this.waitForElement(this.selectors.passwordInput)
+    await this.page.fill(this.selectors.passwordInput, '')
+    await this.page.type(this.selectors.passwordInput, password)
+    logger.info(`Entered password: ${password}`)
   }
 
   /**
@@ -118,24 +118,24 @@ class WebInputsPage extends BasePage {
    * @param {string} date - Date in YYYY-MM-DD format
    */
   async selectDate(date) {
-    await this.waitForElement(this.selectors.dateInput);
-    await this.page.fill(this.selectors.dateInput, date);
-    logger.info(`Selected date: ${date}`);
+    await this.waitForElement(this.selectors.dateInput)
+    await this.page.fill(this.selectors.dateInput, date)
+    logger.info(`Selected date: ${date}`)
   }
 
   /**
    * Fill all form fields with generated data
    */
   async fillFormWithTestData() {
-    const data = this.generateTestData();
+    const data = this.generateTestData()
 
-    await this.enterNumber(data.number);
-    await this.enterText(data.text);
-    await this.enterPassword(data.password);
-    await this.selectDate(data.date);
+    await this.enterNumber(data.number)
+    await this.enterText(data.text)
+    await this.enterPassword(data.password)
+    await this.selectDate(data.date)
 
-    logger.info('Form filled with test data:', data);
-    return data;
+    logger.info('Form filled with test data:', data)
+    return data
   }
 
   /**
@@ -143,69 +143,78 @@ class WebInputsPage extends BasePage {
    * @param {Object} data - Data to fill form with
    */
   async fillFormWithData(data) {
-    this.formData = data;
+    this.formData = data
 
     if (data.number !== undefined) {
-      await this.enterNumber(data.number);
+      await this.enterNumber(data.number)
     }
     if (data.text !== undefined) {
-      await this.enterText(data.text);
+      await this.enterText(data.text)
     }
     if (data.password !== undefined) {
-      await this.enterPassword(data.password);
+      await this.enterPassword(data.password)
     }
     if (data.date !== undefined) {
-      await this.selectDate(data.date);
+      await this.selectDate(data.date)
     }
 
-    logger.info('Form filled with provided data:', data);
+    logger.info('Form filled with provided data:', data)
   }
 
   /**
    * Click Display Inputs button
    */
   async clickDisplayInputs() {
-    await this.waitForElement(this.selectors.displayInputsButton);
+    await this.waitForElement(this.selectors.displayInputsButton)
 
     // Take screenshot before clicking
-    const beforeClick = await ScreenshotHelper.captureScreenshot(this.page, 'before-display-inputs', 'before-click');
+    const beforeClick = await ScreenshotHelper.captureScreenshot(
+      this.page,
+      'before-display-inputs',
+      'before-click'
+    )
     if (beforeClick) {
-      AllureHelper.attachScreenshot(beforeClick, 'Before Display Inputs Click');
+      AllureHelper.attachScreenshot(beforeClick, 'Before Display Inputs Click')
     }
 
     // Scroll to button to ensure it's visible
-    await this.page.locator(this.selectors.displayInputsButton).scrollIntoViewIfNeeded();
-    await this.page.waitForTimeout(500);
+    await this.page.locator(this.selectors.displayInputsButton).scrollIntoViewIfNeeded()
+    await this.page.waitForTimeout(500)
 
-    await this.clickElement(this.selectors.displayInputsButton);
-    logger.info('Clicked Display Inputs button');
+    await this.clickElement(this.selectors.displayInputsButton)
+    logger.info('Clicked Display Inputs button')
 
     // Give page time to process the click and load output elements
-    await this.page.waitForTimeout(2000);
+    await this.page.waitForTimeout(2000)
 
     // Take screenshot after clicking to show output
-    const afterClick = await ScreenshotHelper.captureScreenshot(this.page, 'after-display-inputs', 'after-click');
+    const afterClick = await ScreenshotHelper.captureScreenshot(
+      this.page,
+      'after-display-inputs',
+      'after-click'
+    )
     if (afterClick) {
-      AllureHelper.attachScreenshot(afterClick, 'After Display Inputs Click');
+      AllureHelper.attachScreenshot(afterClick, 'After Display Inputs Click')
     }
 
     // Scroll to position output area in view (if it exists)
     await this.page.evaluate(() => {
-      const outputElement = document.querySelector('#output-number') ||
-                           document.querySelector('.output-container') ||
-                           document.querySelector('#outputs') ||
-                           document.querySelector('[id*="output"]');
+      const outputElement =
+        document.querySelector('#output-number') ||
+        document.querySelector('.output-container') ||
+        document.querySelector('#outputs') ||
+        document.querySelector('[id*="output"]')
       if (outputElement) {
-        outputElement.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        outputElement.scrollIntoView({ behavior: 'smooth', block: 'center' })
       } else {
         // Fallback: scroll halfway down page
-        const scrollHeight = document.body.scrollHeight;
-        const windowHeight = window.innerHeight;
-        const currentScroll = window.scrollY;
-        const targetScroll = currentScroll + (windowHeight / 2);
-        window.scrollTo(0, Math.min(targetScroll, scrollHeight - windowHeight));
+        const scrollHeight = document.body.scrollHeight
+        const windowHeight = window.innerHeight
+        const currentScroll = window.scrollY
+        const targetScroll = currentScroll + windowHeight / 2
+        window.scrollTo(0, Math.min(targetScroll, scrollHeight - windowHeight))
       }
-    });
+    })
   }
 
   /**
@@ -213,11 +222,11 @@ class WebInputsPage extends BasePage {
    * @returns {boolean} True if date picker is visible
    */
   async verifyDatePickerVisible() {
-    logger.info('Verifying date picker is visible');
-    await this.waitForElement(this.selectors.dateInput);
-    const isVisible = await this.page.isVisible(this.selectors.dateInput);
-    logger.info(`Date picker visible: ${isVisible}`);
-    return isVisible;
+    logger.info('Verifying date picker is visible')
+    await this.waitForElement(this.selectors.dateInput)
+    const isVisible = await this.page.isVisible(this.selectors.dateInput)
+    logger.info(`Date picker visible: ${isVisible}`)
+    return isVisible
   }
 
   /**
@@ -225,10 +234,10 @@ class WebInputsPage extends BasePage {
    * @param {string} date - Date in YYYY-MM-DD format
    */
   async selectDateFromPicker(date) {
-    logger.info(`Selecting date ${date} from picker`);
-    await this.waitForElement(this.selectors.dateInput);
-    await this.page.fill(this.selectors.dateInput, date);
-    logger.info(`Selected date: ${date}`);
+    logger.info(`Selecting date ${date} from picker`)
+    await this.waitForElement(this.selectors.dateInput)
+    await this.page.fill(this.selectors.dateInput, date)
+    logger.info(`Selected date: ${date}`)
   }
 
   /**
@@ -237,25 +246,27 @@ class WebInputsPage extends BasePage {
    * @param {string} expectedValue - Expected value
    */
   async verifyFieldValue(fieldName, expectedValue) {
-    logger.info(`Verifying field ${fieldName} has value: ${expectedValue}`);
+    logger.info(`Verifying field ${fieldName} has value: ${expectedValue}`)
 
     const selectorMap = {
-      'number': this.selectors.numberInput,
-      'text': this.selectors.textInput,
-      'password': this.selectors.passwordInput,
-      'date': this.selectors.dateInput
-    };
+      number: this.selectors.numberInput,
+      text: this.selectors.textInput,
+      password: this.selectors.passwordInput,
+      date: this.selectors.dateInput
+    }
 
-    const selector = selectorMap[fieldName.toLowerCase()];
+    const selector = selectorMap[fieldName.toLowerCase()]
     if (!selector) {
-      throw new Error(`Unknown field: ${fieldName}`);
+      throw new Error(`Unknown field: ${fieldName}`)
     }
 
-    const actualValue = await this.page.inputValue(selector);
+    const actualValue = await this.page.inputValue(selector)
     if (actualValue !== expectedValue) {
-      throw new Error(`Field ${fieldName} value mismatch. Expected: ${expectedValue}, Actual: ${actualValue}`);
+      throw new Error(
+        `Field ${fieldName} value mismatch. Expected: ${expectedValue}, Actual: ${actualValue}`
+      )
     }
-    logger.info(`Field ${fieldName} value verified successfully`);
+    logger.info(`Field ${fieldName} value verified successfully`)
   }
 
   /**
@@ -265,17 +276,17 @@ class WebInputsPage extends BasePage {
   async getOutputValues() {
     // Wait for the individual output elements to be visible
     // These appear after clicking the Display Inputs button
-    await this.waitForElement(this.selectors.outputNumber);
+    await this.waitForElement(this.selectors.outputNumber)
 
     const outputs = {
       number: await this.getElementText(this.selectors.outputNumber),
       text: await this.getElementText(this.selectors.outputText),
       password: await this.getElementText(this.selectors.outputPassword),
       date: await this.getElementText(this.selectors.outputDate)
-    };
+    }
 
-    logger.info('Retrieved output values:', outputs);
-    return outputs;
+    logger.info('Retrieved output values:', outputs)
+    return outputs
   }
 
   /**
@@ -283,24 +294,24 @@ class WebInputsPage extends BasePage {
    */
   async verifyOutputDisplayed() {
     // Check if output elements are visible after clicking Display Inputs
-    await this.waitForElement(this.selectors.outputNumber);
-    logger.info('Output elements are visible');
-    return true;
+    await this.waitForElement(this.selectors.outputNumber)
+    logger.info('Output elements are visible')
+    return true
   }
 
   /**
    * Verify output matches input
    */
   async verifyOutputMatchesInput(formData) {
-    const outputs = await this.getOutputValues();
+    const outputs = await this.getOutputValues()
 
     // Verify each field matches the input - handle undefined values gracefully
-    expect(outputs.number).toBe((formData.number || '').toString());
-    expect(outputs.text).toBe(formData.text || '');
-    expect(outputs.password).toBe(formData.password || '');
-    expect(outputs.date).toBe(formData.date || '');
+    expect(outputs.number).toBe((formData.number || '').toString())
+    expect(outputs.text).toBe(formData.text || '')
+    expect(outputs.password).toBe(formData.password || '')
+    expect(outputs.date).toBe(formData.date || '')
 
-    logger.info('Output verification successful - all fields match input data');
+    logger.info('Output verification successful - all fields match input data')
   }
 
   /**
@@ -309,9 +320,9 @@ class WebInputsPage extends BasePage {
    * @param {string} expectedValue - Expected value
    */
   async verifyOutputField(field, expectedValue) {
-    const outputs = await this.getOutputValues();
-    expect(outputs[field]).toBe(expectedValue);
-    logger.info(`Output field ${field} verification successful: ${expectedValue}`);
+    const outputs = await this.getOutputValues()
+    expect(outputs[field]).toBe(expectedValue)
+    logger.info(`Output field ${field} verification successful: ${expectedValue}`)
   }
 
   /**
@@ -320,7 +331,7 @@ class WebInputsPage extends BasePage {
    * @param {string} expectedValue - Expected value
    */
   async verifyFieldOutput(field, expectedValue) {
-    return await this.verifyOutputField(field, expectedValue);
+    return await this.verifyOutputField(field, expectedValue)
   }
 
   /**
@@ -328,7 +339,7 @@ class WebInputsPage extends BasePage {
    * @param {string} expectedDate - Expected date value
    */
   async verifyDateOutput(expectedDate) {
-    return await this.verifyOutputField('date', expectedDate);
+    return await this.verifyOutputField('date', expectedDate)
   }
 
   /**
@@ -336,8 +347,8 @@ class WebInputsPage extends BasePage {
    */
   async clearOutputs() {
     if (await this.isElementVisible(this.selectors.clearOutputsButton)) {
-      await this.clickElement(this.selectors.clearOutputsButton);
-      logger.info('Cleared outputs');
+      await this.clickElement(this.selectors.clearOutputsButton)
+      logger.info('Cleared outputs')
     }
   }
 
@@ -345,40 +356,40 @@ class WebInputsPage extends BasePage {
    * Verify Web Inputs page is loaded
    */
   async verifyWebInputsPageLoaded() {
-    await this.waitForWebInputsPageLoad();
-    const title = await this.getPageTitle();
-    expect(title).toContain('Web inputs');
-    expect(await this.isElementVisible(this.selectors.numberInput)).toBe(true);
-    expect(await this.isElementVisible(this.selectors.textInput)).toBe(true);
-    expect(await this.isElementVisible(this.selectors.passwordInput)).toBe(true);
-    expect(await this.isElementVisible(this.selectors.dateInput)).toBe(true);
-    expect(await this.isElementVisible(this.selectors.displayInputsButton)).toBe(true);
+    await this.waitForWebInputsPageLoad()
+    const title = await this.getPageTitle()
+    expect(title).toContain('Web inputs')
+    expect(await this.isElementVisible(this.selectors.numberInput)).toBe(true)
+    expect(await this.isElementVisible(this.selectors.textInput)).toBe(true)
+    expect(await this.isElementVisible(this.selectors.passwordInput)).toBe(true)
+    expect(await this.isElementVisible(this.selectors.dateInput)).toBe(true)
+    expect(await this.isElementVisible(this.selectors.displayInputsButton)).toBe(true)
   }
 
   /**
    * Verify that the Web inputs page is loaded
    */
   async verifyPageLoaded() {
-    await this.waitForElement(this.selectors.numberInput);
-    await this.waitForElement(this.selectors.displayInputsButton);
+    await this.waitForElement(this.selectors.numberInput)
+    await this.waitForElement(this.selectors.displayInputsButton)
 
-    const currentUrl = this.page.url();
+    const currentUrl = this.page.url()
     if (!currentUrl.includes('/inputs')) {
-      throw new Error(`Expected to be on Web inputs page but current URL is: ${currentUrl}`);
+      throw new Error(`Expected to be on Web inputs page but current URL is: ${currentUrl}`)
     }
 
-    logger.info('Web inputs page loaded successfully');
+    logger.info('Web inputs page loaded successfully')
   }
 
   /**
    * Clear all form fields
    */
   async clearAllFields() {
-    await this.fillField('number', '');
-    await this.fillField('text', '');
-    await this.fillField('password', '');
-    await this.fillField('date', '');
-    logger.info('All form fields cleared');
+    await this.fillField('number', '')
+    await this.fillField('text', '')
+    await this.fillField('password', '')
+    await this.fillField('date', '')
+    logger.info('All form fields cleared')
   }
 
   /**
@@ -386,14 +397,14 @@ class WebInputsPage extends BasePage {
    */
   async clickClearOutputs() {
     try {
-      await this.waitForElement(this.selectors.clearOutputsButton);
-      await this.clickElement(this.selectors.clearOutputsButton);
-      logger.info('Clear Inputs button clicked');
-      await this.page.waitForTimeout(1000); // Wait for form to clear
+      await this.waitForElement(this.selectors.clearOutputsButton)
+      await this.clickElement(this.selectors.clearOutputsButton)
+      logger.info('Clear Inputs button clicked')
+      await this.page.waitForTimeout(1000) // Wait for form to clear
     } catch (error) {
-      logger.warn('Clear button not found, form may not have clear functionality');
+      logger.warn('Clear button not found, form may not have clear functionality')
       // Optionally clear manually by refreshing the form fields
-      await this.clearAllFields();
+      await this.clearAllFields()
     }
   }
 
@@ -404,35 +415,35 @@ class WebInputsPage extends BasePage {
    */
   async fillField(fieldName, value) {
     const selectorMap = {
-      'number': this.selectors.numberInput,
-      'text': this.selectors.textInput,
-      'password': this.selectors.passwordInput,
-      'date': this.selectors.dateInput
-    };
-
-    const selector = selectorMap[fieldName.toLowerCase()];
-    if (!selector) {
-      throw new Error(`Unknown field: ${fieldName}`);
+      number: this.selectors.numberInput,
+      text: this.selectors.textInput,
+      password: this.selectors.passwordInput,
+      date: this.selectors.dateInput
     }
 
-    await this.waitForElement(selector);
+    const selector = selectorMap[fieldName.toLowerCase()]
+    if (!selector) {
+      throw new Error(`Unknown field: ${fieldName}`)
+    }
+
+    await this.waitForElement(selector)
 
     // Scroll to the field to ensure it's visible
-    await this.page.locator(selector).scrollIntoViewIfNeeded();
-    await this.page.waitForTimeout(500);
+    await this.page.locator(selector).scrollIntoViewIfNeeded()
+    await this.page.waitForTimeout(500)
 
     // Clear the field first
-    await this.page.fill(selector, '');
+    await this.page.fill(selector, '')
 
     // Special handling for number fields with mixed text/number input
     if (fieldName.toLowerCase() === 'number' && /[a-zA-Z]/.test(value)) {
       // For number fields with letters, use keyboard input to test browser validation
-      await this.page.click(selector);
-      await this.page.keyboard.type(value);
-      logger.info(`Typed mixed characters '${value}' in number field for validation test`);
+      await this.page.click(selector)
+      await this.page.keyboard.type(value)
+      logger.info(`Typed mixed characters '${value}' in number field for validation test`)
     } else {
-      await this.page.fill(selector, value);
-      logger.info(`Filled ${fieldName} field with: ${value}`);
+      await this.page.fill(selector, value)
+      logger.info(`Filled ${fieldName} field with: ${value}`)
     }
   }
 
@@ -440,9 +451,9 @@ class WebInputsPage extends BasePage {
    * Click on date field to trigger date picker
    */
   async clickDateField() {
-    await this.waitForElement(this.selectors.dateInput);
-    await this.clickElement(this.selectors.dateInput);
-    logger.info('Date field clicked');
+    await this.waitForElement(this.selectors.dateInput)
+    await this.clickElement(this.selectors.dateInput)
+    logger.info('Date field clicked')
   }
 
   /**
@@ -450,26 +461,26 @@ class WebInputsPage extends BasePage {
    */
   async getFieldValue(fieldName) {
     const selectorMap = {
-      'number': this.selectors.numberInput,
-      'text': this.selectors.textInput,
-      'password': this.selectors.passwordInput,
-      'date': this.selectors.dateInput
-    };
-
-    const selector = selectorMap[fieldName.toLowerCase()];
-    if (!selector) {
-      throw new Error(`Unknown field: ${fieldName}`);
+      number: this.selectors.numberInput,
+      text: this.selectors.textInput,
+      password: this.selectors.passwordInput,
+      date: this.selectors.dateInput
     }
 
-    return await this.page.inputValue(selector);
+    const selector = selectorMap[fieldName.toLowerCase()]
+    if (!selector) {
+      throw new Error(`Unknown field: ${fieldName}`)
+    }
+
+    return await this.page.inputValue(selector)
   }
 
   /**
    * Get form data that was entered
    */
   getFormData() {
-    return this.formData;
+    return this.formData
   }
 }
 
-module.exports = { WebInputsPage };
+module.exports = { WebInputsPage }

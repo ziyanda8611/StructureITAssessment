@@ -1,17 +1,17 @@
-const winston = require('winston');
-const path = require('path');
+const winston = require('winston')
+const path = require('path')
 
 /**
  * Logger configuration for the test framework
  */
 class Logger {
   constructor() {
-    this.logger = this.createLogger();
+    this.logger = this.createLogger()
   }
 
   createLogger() {
     // Create logs directory if it doesn't exist
-    const logDir = path.resolve(process.cwd(), 'reports', 'logs');
+    const logDir = path.resolve(process.cwd(), 'reports', 'logs')
 
     // Define log format
     const logFormat = winston.format.combine(
@@ -23,9 +23,9 @@ class Logger {
       winston.format.printf(({ timestamp, level, message, ...meta }) => {
         return `${timestamp} [${level.toUpperCase()}]: ${message} ${
           Object.keys(meta).length ? JSON.stringify(meta, null, 2) : ''
-        }`;
+        }`
       })
-    );
+    )
 
     // Create logger instance
     return winston.createLogger({
@@ -35,10 +35,7 @@ class Logger {
       transports: [
         // Write to console
         new winston.transports.Console({
-          format: winston.format.combine(
-            winston.format.colorize(),
-            winston.format.simple()
-          )
+          format: winston.format.combine(winston.format.colorize(), winston.format.simple())
         }),
 
         // Write to file
@@ -78,7 +75,7 @@ class Logger {
           filename: path.join(logDir, 'rejections.log')
         })
       ]
-    });
+    })
   }
 
   /**
@@ -87,7 +84,7 @@ class Logger {
    * @param {Object} meta - Additional metadata
    */
   info(message, meta = {}) {
-    this.logger.info(message, meta);
+    this.logger.info(message, meta)
   }
 
   /**
@@ -96,7 +93,7 @@ class Logger {
    * @param {Object} meta - Additional metadata
    */
   debug(message, meta = {}) {
-    this.logger.debug(message, meta);
+    this.logger.debug(message, meta)
   }
 
   /**
@@ -105,7 +102,7 @@ class Logger {
    * @param {Object} meta - Additional metadata
    */
   warn(message, meta = {}) {
-    this.logger.warn(message, meta);
+    this.logger.warn(message, meta)
   }
 
   /**
@@ -114,7 +111,7 @@ class Logger {
    * @param {Object} meta - Additional metadata
    */
   error(message, meta = {}) {
-    this.logger.error(message, meta);
+    this.logger.error(message, meta)
   }
 
   /**
@@ -129,20 +126,20 @@ class Logger {
       status: status,
       timestamp: new Date().toISOString(),
       ...meta
-    };
+    }
 
     switch (status) {
-    case 'started':
-      this.info(`Step started: ${stepName}`, stepInfo);
-      break;
-    case 'passed':
-      this.info(`Step passed: ${stepName}`, stepInfo);
-      break;
-    case 'failed':
-      this.error(`Step failed: ${stepName}`, stepInfo);
-      break;
-    default:
-      this.info(`Step ${status}: ${stepName}`, stepInfo);
+      case 'started':
+        this.info(`Step started: ${stepName}`, stepInfo)
+        break
+      case 'passed':
+        this.info(`Step passed: ${stepName}`, stepInfo)
+        break
+      case 'failed':
+        this.error(`Step failed: ${stepName}`, stepInfo)
+        break
+      default:
+        this.info(`Step ${status}: ${stepName}`, stepInfo)
     }
   }
 
@@ -158,20 +155,20 @@ class Logger {
       status: status,
       timestamp: new Date().toISOString(),
       ...meta
-    };
+    }
 
     switch (status) {
-    case 'started':
-      this.info(`Scenario started: ${scenarioName}`, scenarioInfo);
-      break;
-    case 'passed':
-      this.info(`Scenario passed: ${scenarioName}`, scenarioInfo);
-      break;
-    case 'failed':
-      this.error(`Scenario failed: ${scenarioName}`, scenarioInfo);
-      break;
-    default:
-      this.info(`Scenario ${status}: ${scenarioName}`, scenarioInfo);
+      case 'started':
+        this.info(`Scenario started: ${scenarioName}`, scenarioInfo)
+        break
+      case 'passed':
+        this.info(`Scenario passed: ${scenarioName}`, scenarioInfo)
+        break
+      case 'failed':
+        this.error(`Scenario failed: ${scenarioName}`, scenarioInfo)
+        break
+      default:
+        this.info(`Scenario ${status}: ${scenarioName}`, scenarioInfo)
     }
   }
 
@@ -194,9 +191,9 @@ class Logger {
         data: responseData.data
       },
       timestamp: new Date().toISOString()
-    };
+    }
 
-    this.info(`API Call: ${method} ${url}`, apiInfo);
+    this.info(`API Call: ${method} ${url}`, apiInfo)
   }
 
   /**
@@ -212,9 +209,9 @@ class Logger {
       unit: 'ms',
       timestamp: new Date().toISOString(),
       ...meta
-    };
+    }
 
-    this.info(`Performance: ${operation} took ${duration}ms`, perfInfo);
+    this.info(`Performance: ${operation} took ${duration}ms`, perfInfo)
   }
 
   /**
@@ -223,10 +220,10 @@ class Logger {
    * @returns {Object} Child logger
    */
   child(context) {
-    return this.logger.child(context);
+    return this.logger.child(context)
   }
 }
 
 // Create and export logger instance
-const logger = new Logger();
-module.exports = { logger };
+const logger = new Logger()
+module.exports = { logger }

@@ -1,32 +1,31 @@
-import { logger } from '../utils/logger.js';
-import { config } from './config.js';
+import { logger } from '../utils/logger.js'
+import { config } from './config.js'
 
 /**
  * Global teardown for test execution
  * This runs once after all tests
  */
 export default async function globalTeardown() {
-  logger.info('Starting global teardown');
+  logger.info('Starting global teardown')
 
   try {
     // Cleanup test data if configured
     if (config.cleanupTestData) {
-      await cleanupTestData();
+      await cleanupTestData()
     }
 
     // Generate final reports
-    await generateReports();
+    await generateReports()
 
     // Send notifications
-    await sendNotifications();
+    await sendNotifications()
 
     // Cleanup temporary files
-    await cleanupTemporaryFiles();
+    await cleanupTemporaryFiles()
 
-    logger.info('Global teardown completed successfully');
-
+    logger.info('Global teardown completed successfully')
   } catch (error) {
-    logger.error('Global teardown failed:', error);
+    logger.error('Global teardown failed:', error)
     // Don't throw error in teardown to avoid masking test failures
   }
 }
@@ -36,7 +35,7 @@ export default async function globalTeardown() {
  */
 async function cleanupTestData() {
   try {
-    logger.info('Cleaning up test data...');
+    logger.info('Cleaning up test data...')
 
     // This is where you would cleanup test data
     // For example:
@@ -44,10 +43,9 @@ async function cleanupTestData() {
     // - Clean test database
     // - Remove test files
 
-    logger.info('Test data cleanup completed');
-
+    logger.info('Test data cleanup completed')
   } catch (error) {
-    logger.warn('Test data cleanup failed:', error.message);
+    logger.warn('Test data cleanup failed:', error.message)
   }
 }
 
@@ -56,25 +54,24 @@ async function cleanupTestData() {
  */
 async function generateReports() {
   try {
-    logger.info('Generating final reports...');
+    logger.info('Generating final reports...')
 
     if (config.reporting.generateHtmlReport) {
       // Generate HTML report
-      logger.info('HTML report generated');
+      logger.info('HTML report generated')
     }
 
     if (config.reporting.generateJunitReport) {
       // Generate JUnit XML report
-      logger.info('JUnit XML report generated');
+      logger.info('JUnit XML report generated')
     }
 
     // Upload reports if configured
     if (config.reporting.uploadReports) {
-      await uploadReports();
+      await uploadReports()
     }
-
   } catch (error) {
-    logger.warn('Report generation failed:', error.message);
+    logger.warn('Report generation failed:', error.message)
   }
 }
 
@@ -83,7 +80,7 @@ async function generateReports() {
  */
 async function uploadReports() {
   try {
-    logger.info('Uploading reports...');
+    logger.info('Uploading reports...')
 
     // This is where you would upload reports
     // For example:
@@ -91,10 +88,9 @@ async function uploadReports() {
     // - Upload to Azure Blob Storage
     // - Upload to Google Cloud Storage
 
-    logger.info('Reports uploaded successfully');
-
+    logger.info('Reports uploaded successfully')
   } catch (error) {
-    logger.warn('Report upload failed:', error.message);
+    logger.warn('Report upload failed:', error.message)
   }
 }
 
@@ -104,26 +100,25 @@ async function uploadReports() {
 async function sendNotifications() {
   try {
     if (!config.emailNotifications && !config.slackWebhookUrl) {
-      return;
+      return
     }
 
-    logger.info('Sending notifications...');
+    logger.info('Sending notifications...')
 
     // Get test results summary
-    const testSummary = getTestSummary();
+    const testSummary = getTestSummary()
 
     // Send email notifications
     if (config.emailNotifications) {
-      await sendEmailNotification(testSummary);
+      await sendEmailNotification(testSummary)
     }
 
     // Send Slack notifications
     if (config.slackWebhookUrl) {
-      await sendSlackNotification(testSummary);
+      await sendSlackNotification(testSummary)
     }
-
   } catch (error) {
-    logger.warn('Notification sending failed:', error.message);
+    logger.warn('Notification sending failed:', error.message)
   }
 }
 
@@ -140,7 +135,7 @@ function getTestSummary() {
     skipped: 0,
     duration: 0,
     timestamp: new Date().toISOString()
-  };
+  }
 }
 
 /**
@@ -148,15 +143,14 @@ function getTestSummary() {
  */
 async function sendEmailNotification(_summary) {
   try {
-    logger.info('Sending email notification...');
+    logger.info('Sending email notification...')
 
     // Implementation would go here
     // Using nodemailer or similar
 
-    logger.info('Email notification sent');
-
+    logger.info('Email notification sent')
   } catch (error) {
-    logger.warn('Email notification failed:', error.message);
+    logger.warn('Email notification failed:', error.message)
   }
 }
 
@@ -165,14 +159,15 @@ async function sendEmailNotification(_summary) {
  */
 async function sendSlackNotification(summary) {
   try {
-    logger.info('Sending Slack notification...');
+    logger.info('Sending Slack notification...')
 
     // Implementation would send payload to Slack webhook
-    logger.info(`Would send: ${summary.passed} passed, ${summary.failed} failed, ${summary.skipped} skipped`);
-    logger.info('Slack notification sent');
-
+    logger.info(
+      `Would send: ${summary.passed} passed, ${summary.failed} failed, ${summary.skipped} skipped`
+    )
+    logger.info('Slack notification sent')
   } catch (error) {
-    logger.warn('Slack notification failed:', error.message);
+    logger.warn('Slack notification failed:', error.message)
   }
 }
 
@@ -181,7 +176,7 @@ async function sendSlackNotification(summary) {
  */
 async function cleanupTemporaryFiles() {
   try {
-    logger.info('Cleaning up temporary files...');
+    logger.info('Cleaning up temporary files...')
 
     // This is where you would cleanup temporary files
     // For example:
@@ -189,9 +184,8 @@ async function cleanupTemporaryFiles() {
     // - Clean up trace files
     // - Remove temporary downloads
 
-    logger.info('Temporary files cleanup completed');
-
+    logger.info('Temporary files cleanup completed')
   } catch (error) {
-    logger.warn('Temporary files cleanup failed:', error.message);
+    logger.warn('Temporary files cleanup failed:', error.message)
   }
 }
