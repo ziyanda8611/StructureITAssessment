@@ -3,7 +3,7 @@
  */
 export class EchoRequest {
   constructor(requestData = {}) {
-    this.name = requestData.name || '';
+    this.name = requestData.name || ''
   }
 
   /**
@@ -11,7 +11,7 @@ export class EchoRequest {
    * @returns {boolean} True if valid
    */
   isValid() {
-    return this.name !== '' && typeof this.name === 'string';
+    return this.name !== '' && typeof this.name === 'string'
   }
 
   /**
@@ -21,7 +21,7 @@ export class EchoRequest {
   toJSON() {
     return {
       name: this.name
-    };
+    }
   }
 
   /**
@@ -29,13 +29,13 @@ export class EchoRequest {
    * @returns {Array<string>} Array of missing fields
    */
   validateForSubmission() {
-    const missingFields = [];
+    const missingFields = []
 
     if (!this.name || this.name.trim() === '') {
-      missingFields.push('name');
+      missingFields.push('name')
     }
 
-    return missingFields;
+    return missingFields
   }
 }
 
@@ -44,7 +44,7 @@ export class EchoRequest {
  */
 export class EchoResponse {
   constructor(responseData = {}) {
-    this.message = responseData.message || '';
+    this.message = responseData.message || ''
   }
 
   /**
@@ -52,7 +52,7 @@ export class EchoResponse {
    * @returns {boolean} True if valid
    */
   isValid() {
-    return this.message !== '' && typeof this.message === 'string' && this.message.startsWith('Hi ');
+    return this.message !== '' && typeof this.message === 'string' && this.message.startsWith('Hi ')
   }
 
   /**
@@ -61,9 +61,9 @@ export class EchoResponse {
    */
   getGreetingName() {
     if (this.message.startsWith('Hi ')) {
-      return this.message.substring(3);
+      return this.message.substring(3)
     }
-    return '';
+    return ''
   }
 
   /**
@@ -72,7 +72,7 @@ export class EchoResponse {
    * @returns {boolean} True if matches
    */
   matchesExpectedGreeting(expectedName) {
-    return this.message === `Hi ${expectedName}`;
+    return this.message === `Hi ${expectedName}`
   }
 
   /**
@@ -82,7 +82,7 @@ export class EchoResponse {
   toJSON() {
     return {
       message: this.message
-    };
+    }
   }
 }
 
@@ -91,9 +91,9 @@ export class EchoResponse {
  */
 export class Car {
   constructor(carData = {}) {
-    this.id = carData.id || null;
-    this.name = carData.name || '';
-    this.price = carData.price || '';
+    this.id = carData.id || null
+    this.name = carData.name || ''
+    this.price = carData.price || ''
   }
 
   /**
@@ -108,7 +108,7 @@ export class Car {
       typeof this.id === 'number' &&
       typeof this.name === 'string' &&
       typeof this.price === 'string'
-    );
+    )
   }
 
   /**
@@ -116,8 +116,8 @@ export class Car {
    * @returns {string} Car brand
    */
   getBrand() {
-    if (!this.name) return '';
-    return this.name.split(' ')[0];
+    if (!this.name) return ''
+    return this.name.split(' ')[0]
   }
 
   /**
@@ -125,9 +125,9 @@ export class Car {
    * @returns {string} Car model
    */
   getModel() {
-    if (!this.name) return '';
-    const parts = this.name.split(' ');
-    return parts.slice(1).join(' ');
+    if (!this.name) return ''
+    const parts = this.name.split(' ')
+    return parts.slice(1).join(' ')
   }
 
   /**
@@ -135,9 +135,9 @@ export class Car {
    * @returns {number} Numeric price
    */
   getNumericPrice() {
-    if (!this.price) return 0;
-    const numericString = this.price.toString().replace(/[€,$,]/g, '');
-    return Number(numericString) || 0;
+    if (!this.price) return 0
+    const numericString = this.price.toString().replace(/[€,$,]/g, '')
+    return Number(numericString) || 0
   }
 
   /**
@@ -145,16 +145,16 @@ export class Car {
    * @returns {Array<string>} Array of missing fields
    */
   validateRequiredFields() {
-    const requiredFields = ['id', 'name', 'price'];
-    const missingFields = [];
+    const requiredFields = ['id', 'name', 'price']
+    const missingFields = []
 
     requiredFields.forEach(field => {
       if (this[field] === null || this[field] === undefined || this[field] === '') {
-        missingFields.push(field);
+        missingFields.push(field)
       }
-    });
+    })
 
-    return missingFields;
+    return missingFields
   }
 
   /**
@@ -166,7 +166,7 @@ export class Car {
       id: this.id,
       name: this.name,
       price: this.price
-    };
+    }
   }
 
   /**
@@ -174,7 +174,7 @@ export class Car {
    * @returns {boolean} True if price is positive
    */
   hasPosivePrice() {
-    return this.getNumericPrice() > 0;
+    return this.getNumericPrice() > 0
   }
 }
 
@@ -184,18 +184,18 @@ export class Car {
 export class CarsResponse {
   constructor(responseData = {}) {
     // Handle nested structure: { data: { cars: [...] } }
-    let carsData = [];
+    let carsData = []
 
     if (responseData.data && responseData.data.cars) {
-      carsData = responseData.data.cars;
+      carsData = responseData.data.cars
     } else if (Array.isArray(responseData.data)) {
-      carsData = responseData.data;
+      carsData = responseData.data
     } else if (Array.isArray(responseData)) {
-      carsData = responseData;
+      carsData = responseData
     }
 
-    this.cars = carsData.map(car => new Car(car));
-    this.total = this.cars.length;
+    this.cars = carsData.map(car => new Car(car))
+    this.total = this.cars.length
   }
 
   /**
@@ -203,7 +203,7 @@ export class CarsResponse {
    * @returns {boolean} True if valid
    */
   isValid() {
-    return Array.isArray(this.cars) && this.cars.length > 0 && this.cars.every(car => car.isValid());
+    return Array.isArray(this.cars) && this.cars.length > 0 && this.cars.every(car => car.isValid())
   }
 
   /**
@@ -211,7 +211,7 @@ export class CarsResponse {
    * @returns {Array<string>} Array of unique brands
    */
   getUniqueBrands() {
-    return [...new Set(this.cars.map(car => car.getBrand()))];
+    return [...new Set(this.cars.map(car => car.getBrand()))]
   }
 
   /**
@@ -219,7 +219,7 @@ export class CarsResponse {
    * @returns {Array<string>} Array of unique models
    */
   getUniqueModels() {
-    return [...new Set(this.cars.map(car => car.getModel()))];
+    return [...new Set(this.cars.map(car => car.getModel()))]
   }
 
   /**
@@ -228,7 +228,7 @@ export class CarsResponse {
    * @returns {Array<Car>} Cars of specified brand
    */
   getCarsByBrand(brand) {
-    return this.cars.filter(car => car.getBrand() === brand);
+    return this.cars.filter(car => car.getBrand() === brand)
   }
 
   /**
@@ -236,12 +236,12 @@ export class CarsResponse {
    * @returns {Object} Min and max prices
    */
   getPriceRange() {
-    const prices = this.cars.map(car => car.getNumericPrice()).filter(price => price > 0);
+    const prices = this.cars.map(car => car.getNumericPrice()).filter(price => price > 0)
     return {
       min: Math.min(...prices),
       max: Math.max(...prices),
       average: prices.reduce((sum, price) => sum + price, 0) / prices.length
-    };
+    }
   }
 
   /**
@@ -255,14 +255,14 @@ export class CarsResponse {
       carName: car.name,
       isValid: car.isValid(),
       missingFields: car.validateRequiredFields()
-    }));
+    }))
 
     return {
       totalCars: this.cars.length,
       validCars: validationResults.filter(result => result.isValid).length,
       invalidCars: validationResults.filter(result => !result.isValid).length,
       validationResults: validationResults
-    };
+    }
   }
 
   /**
@@ -275,7 +275,7 @@ export class CarsResponse {
       total: this.total,
       uniqueBrands: this.getUniqueBrands(),
       priceRange: this.getPriceRange()
-    };
+    }
   }
 }
 
@@ -284,12 +284,12 @@ export class CarsResponse {
  */
 export class ApiError {
   constructor(errorData = {}) {
-    this.code = errorData.code || 'UNKNOWN_ERROR';
-    this.message = errorData.message || 'An unknown error occurred';
-    this.details = errorData.details || {};
-    this.timestamp = errorData.timestamp || new Date().toISOString();
-    this.path = errorData.path || '';
-    this.statusCode = errorData.statusCode || 500;
+    this.code = errorData.code || 'UNKNOWN_ERROR'
+    this.message = errorData.message || 'An unknown error occurred'
+    this.details = errorData.details || {}
+    this.timestamp = errorData.timestamp || new Date().toISOString()
+    this.path = errorData.path || ''
+    this.statusCode = errorData.statusCode || 500
   }
 
   /**
@@ -297,7 +297,7 @@ export class ApiError {
    * @returns {boolean} True if validation error
    */
   isValidationError() {
-    return this.statusCode === 400 || this.code === 'VALIDATION_ERROR';
+    return this.statusCode === 400 || this.code === 'VALIDATION_ERROR'
   }
 
   /**
@@ -305,7 +305,7 @@ export class ApiError {
    * @returns {boolean} True if auth error
    */
   isAuthError() {
-    return this.statusCode === 401 || this.statusCode === 403;
+    return this.statusCode === 401 || this.statusCode === 403
   }
 
   /**
@@ -313,7 +313,7 @@ export class ApiError {
    * @returns {boolean} True if not found
    */
   isNotFoundError() {
-    return this.statusCode === 404;
+    return this.statusCode === 404
   }
 
   /**
@@ -321,6 +321,6 @@ export class ApiError {
    * @returns {string} Error summary
    */
   getSummary() {
-    return `${this.code}: ${this.message}`;
+    return `${this.code}: ${this.message}`
   }
 }

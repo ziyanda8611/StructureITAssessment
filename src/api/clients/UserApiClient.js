@@ -1,12 +1,12 @@
-const { BaseApiClient } = require('./BaseApiClient.js');
+const { BaseApiClient } = require('./BaseApiClient.js')
 
 /**
  * User API client for user-related operations
  */
 class UserApiClient extends BaseApiClient {
   constructor(baseURL) {
-    super(baseURL);
-    this.endpoint = '/api/users';
+    super(baseURL)
+    this.endpoint = '/api/users'
   }
 
   /**
@@ -15,7 +15,7 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Users list response
    */
   async getAllUsers(params = {}) {
-    return await this.get(this.endpoint, params);
+    return await this.get(this.endpoint, params)
   }
 
   /**
@@ -24,7 +24,7 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} User details response
    */
   async getUserById(userId) {
-    return await this.get(`${this.endpoint}/${userId}`);
+    return await this.get(`${this.endpoint}/${userId}`)
   }
 
   /**
@@ -33,7 +33,7 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Created user response
    */
   async createUser(userData) {
-    return await this.post(this.endpoint, userData);
+    return await this.post(this.endpoint, userData)
   }
 
   /**
@@ -43,7 +43,7 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Updated user response
    */
   async updateUser(userId, userData) {
-    return await this.put(`${this.endpoint}/${userId}`, userData);
+    return await this.put(`${this.endpoint}/${userId}`, userData)
   }
 
   /**
@@ -53,7 +53,7 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Updated user response
    */
   async patchUser(userId, userData) {
-    return await this.patch(`${this.endpoint}/${userId}`, userData);
+    return await this.patch(`${this.endpoint}/${userId}`, userData)
   }
 
   /**
@@ -62,7 +62,7 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Delete response
    */
   async deleteUser(userId) {
-    return await this.delete(`${this.endpoint}/${userId}`);
+    return await this.delete(`${this.endpoint}/${userId}`)
   }
 
   /**
@@ -71,7 +71,7 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Authentication response
    */
   async authenticateUser(credentials) {
-    return await this.post('/api/auth/login', credentials);
+    return await this.post('/api/auth/login', credentials)
   }
 
   /**
@@ -80,7 +80,7 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Registration response
    */
   async registerUser(userData) {
-    return await this.post('/api/auth/register', userData);
+    return await this.post('/api/auth/register', userData)
   }
 
   /**
@@ -89,8 +89,8 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} User profile response
    */
   async getUserProfile(token) {
-    this.setAuthToken(token);
-    return await this.get('/api/profile');
+    this.setAuthToken(token)
+    return await this.get('/api/profile')
   }
 
   /**
@@ -100,8 +100,8 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Updated profile response
    */
   async updateUserProfile(token, profileData) {
-    this.setAuthToken(token);
-    return await this.put('/api/profile', profileData);
+    this.setAuthToken(token)
+    return await this.put('/api/profile', profileData)
   }
 
   /**
@@ -111,8 +111,8 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Password change response
    */
   async changePassword(token, passwordData) {
-    this.setAuthToken(token);
-    return await this.post('/api/auth/change-password', passwordData);
+    this.setAuthToken(token)
+    return await this.post('/api/auth/change-password', passwordData)
   }
 
   /**
@@ -121,8 +121,8 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Logout response
    */
   async logoutUser(token) {
-    this.setAuthToken(token);
-    return await this.post('/api/auth/logout');
+    this.setAuthToken(token)
+    return await this.post('/api/auth/logout')
   }
 
   /**
@@ -131,7 +131,7 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Verification response
    */
   async verifyEmail(verificationToken) {
-    return await this.post('/api/auth/verify-email', { token: verificationToken });
+    return await this.post('/api/auth/verify-email', { token: verificationToken })
   }
 
   /**
@@ -140,7 +140,7 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Reset request response
    */
   async requestPasswordReset(email) {
-    return await this.post('/api/auth/reset-password', { email });
+    return await this.post('/api/auth/reset-password', { email })
   }
 
   /**
@@ -153,8 +153,8 @@ class UserApiClient extends BaseApiClient {
     return await this.post('/api/auth/reset-password/confirm', {
       token,
       password: newPassword
-    });
+    })
   }
 }
 
-module.exports = { UserApiClient };
+module.exports = { UserApiClient }

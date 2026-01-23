@@ -32,6 +32,6 @@ const endpoints = {
     carsByBrand: '/api/cars/brand/:brand',
     carsByType: '/api/cars/type/:type'
   }
-};
+}
 
-module.exports = { endpoints };
+module.exports = { endpoints }
