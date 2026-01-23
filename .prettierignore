@@ -17,6 +17,9 @@ test-results/
 # Generated report files
 eslint-report.json
 *.report.json
+test-results.json
+*-results.json
+results.json
 
 # Package manager files
 package-lock.json
