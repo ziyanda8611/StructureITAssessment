@@ -22,8 +22,10 @@ Feature: Cars API Testing
     And the response should be in JSON format
     And the response should contain an array of cars
     And each car should have "id" field
-    And each car should have "name" field
-    And each car should have "price" field
+    And each car should have "brand" field
+    And each car should have "model" field
+    And each car should have "year" field
+    And each car should have "type" field
 
 
   @performance @get
