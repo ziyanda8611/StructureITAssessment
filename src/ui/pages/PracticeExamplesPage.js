@@ -8,7 +8,7 @@ const { expect } = require('@playwright/test');
 class PracticeExamplesPage extends BasePage {
   constructor(page) {
     super(page);
-    
+
     // Page elements selectors
     this.selectors = {
       pageTitle: 'h1',
@@ -34,12 +34,12 @@ class PracticeExamplesPage extends BasePage {
   async clickWebInputsTryItOut() {
     // Wait for the examples section to be visible
     await this.page.waitForSelector('#examples', { timeout: 10000 });
-    
+
     // Find the first "Try it out" button which should be for Web inputs
     const webInputsTryItButton = this.page.locator('a[href="/inputs"]').first();
     await webInputsTryItButton.waitFor({ state: 'visible' });
     await webInputsTryItButton.click();
-    
+
     logger.info('Clicked on Web inputs "Try it out" button');
   }
 

@@ -24,7 +24,7 @@ class BasePage {
       // Check if it's a full URL or a relative endpoint
       const isFullUrl = urlOrEndpoint.startsWith('http');
       const targetUrl = isFullUrl ? urlOrEndpoint : urlOrEndpoint;
-      
+
       await this.page.goto(targetUrl);
       logger.info(`Navigated to: ${targetUrl}`);
       await this.page.waitForLoadState('domcontentloaded');
@@ -42,7 +42,7 @@ class BasePage {
     if (!this.endpoints.web[endpointKey]) {
       throw new Error(`Endpoint '${endpointKey}' not found in endpoints configuration`);
     }
-    
+
     const endpoint = this.endpoints.web[endpointKey];
     await this.navigateTo(endpoint);
     logger.info(`Navigated to endpoint: ${endpointKey} (${endpoint})`);

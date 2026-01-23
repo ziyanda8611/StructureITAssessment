@@ -13,10 +13,10 @@
   },
   "rules": {
     "indent": ["error", 2],
-    "linebreak-style": ["error", "unix"],
+    "linebreak-style": "off",
     "quotes": ["error", "single"],
     "semi": ["error", "always"],
-    "no-console": "warn",
+    "no-console": "off",
     "no-unused-vars": ["error", { "argsIgnorePattern": "^_" }],
     "prefer-const": "error",
     "no-var": "error",
@@ -33,7 +33,9 @@
     "no-trailing-spaces": "error",
     "no-mixed-spaces-and-tabs": "error",
     "no-tabs": "error",
-    "no-multi-spaces": "error"
+    "no-multi-spaces": "error",
+    "no-prototype-builtins": "off",
+    "no-dupe-class-members": "error"
   },
   "globals": {
     "process": "readonly"

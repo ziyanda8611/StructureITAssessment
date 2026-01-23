@@ -1,4 +1,3 @@
-import { chromium, firefox, webkit } from 'playwright';
 import { logger } from '../utils/logger.js';
 import { config } from './config.js';
 
@@ -72,7 +71,7 @@ async function createDirectories() {
 async function installBrowsers() {
   try {
     logger.info('Installing browsers...');
-    
+
     // This is a placeholder - actual browser installation
     // would be handled by Playwright's install command
     logger.info('Browsers are available');
@@ -110,13 +109,13 @@ async function verifyApiConnectivity() {
 async function setupTestData() {
   try {
     logger.info('Setting up test data...');
-    
+
     // This is where you would create/reset test data
     // For example:
     // - Create test users
     // - Setup test database
     // - Prepare test files
-    
+
     logger.info('Test data setup completed');
 
   } catch (error) {

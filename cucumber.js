@@ -12,7 +12,7 @@ module.exports = {
       'progress',
       'allure-cucumberjs/reporter'
     ],
-    timeout: 30000,  // Set global timeout to 30 seconds
+    timeout: 30000, // Set global timeout to 30 seconds
     reporterOptions: {
       'allure-cucumberjs/reporter': {
         outputDir: './allure-results',
@@ -34,7 +34,7 @@ module.exports = {
       'progress',
       'allure-cucumberjs/reporter'
     ],
-    timeout: 60000,  // Set UI timeout to 60 seconds
+    timeout: 60000, // Set UI timeout to 60 seconds
     reporterOptions: {
       'allure-cucumberjs/reporter': {
         outputDir: './allure-results',

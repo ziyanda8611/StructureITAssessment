@@ -8,7 +8,7 @@ class EchoApiClient extends BaseApiClient {
   constructor(baseURL = process.env.BASE_URL || 'https://practice.expandtesting.com') {
     super(baseURL);
     this.endpoints = {
-      echo: '/api/echo'  // Original echo endpoint that returns "Hi [name]"
+      echo: '/api/echo' // Original echo endpoint that returns "Hi [name]"
     };
   }
 
@@ -23,13 +23,13 @@ class EchoApiClient extends BaseApiClient {
       const requestData = {
         name: data.message || data.name || data
       };
-      
+
       logger.info('Sending echo request:', requestData);
       const response = await this.client.post(this.endpoints.echo, requestData);
-      
+
       return {
         status: response.status,
-        data: response.data,  // Original API returns {"message": "Hi [name]"}
+        data: response.data, // Original API returns {"message": "Hi [name]"}
         headers: response.headers
       };
     } catch (error) {

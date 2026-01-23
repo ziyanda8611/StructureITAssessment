@@ -120,8 +120,7 @@ class CarsApiClient extends BaseApiClient {
    */
   validateCarData(car) {
     const requiredFields = ['id', 'brand', 'model'];
-    const optionalFields = ['year', 'price', 'type', 'color', 'transmission', 'fuel'];
-    
+
     // Check required fields
     for (const field of requiredFields) {
       if (!car.hasOwnProperty(field) || car[field] === null || car[field] === undefined) {

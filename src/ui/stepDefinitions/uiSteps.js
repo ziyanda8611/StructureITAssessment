@@ -47,24 +47,24 @@ Given('I am on the Web inputs form page', { timeout: 60000 }, async function() {
   // Check if we're actually on the inputs page before running verification
   const currentUrl = await this.page.url();
   console.log(`=== DEBUG: Web inputs step called - Current URL: ${currentUrl} ===`);
-  
+
   if (!currentUrl.includes('/inputs')) {
-    console.log(`=== DEBUG: SKIPPING web inputs verification - not on inputs page ===`);
+    console.log('=== DEBUG: SKIPPING web inputs verification - not on inputs page ===');
     return; // Skip verification if not on inputs page
   }
-  
-  console.log(`=== DEBUG: PROCEEDING with web inputs verification - on inputs page ===`);
-  
+
+  console.log('=== DEBUG: PROCEEDING with web inputs verification - on inputs page ===');
+
   // Add debugging information
   console.log('=== DEBUG: Starting page verification ===');
   console.log('Page URL:', currentUrl);
   console.log('Page title:', await this.page.title());
-  
+
   // Already navigated in BeforeAll hook, just verify we're on the right page
   // Add retry logic for page verification with better error handling
   let attempts = 0;
   const maxAttempts = 3;
-  
+
   while (attempts < maxAttempts) {
     try {
       console.log(`=== DEBUG: Verification attempt ${attempts + 1} ===`);
@@ -74,16 +74,16 @@ Given('I am on the Web inputs form page', { timeout: 60000 }, async function() {
     } catch (error) {
       attempts++;
       console.log(`=== DEBUG: Attempt ${attempts} failed with error: ${error.message} ===`);
-      
+
       if (attempts >= maxAttempts) {
-        console.log(`=== DEBUG: All attempts failed, taking screenshot ===`);
+        console.log('=== DEBUG: All attempts failed, taking screenshot ===');
         try {
-          const screenshot = await this.page.screenshot({ fullPage: true });
+          await this.page.screenshot({ fullPage: true });
           console.log('=== DEBUG: Screenshot taken ===');
         } catch (screenshotError) {
           console.log('=== DEBUG: Could not take screenshot:', screenshotError.message);
         }
-        
+
         console.log(`Failed to verify page loaded after ${maxAttempts} attempts. Last error:`, error.message);
         throw error;
       } else {
@@ -116,14 +116,14 @@ When('I click on Web inputs try it out button', async function() {
 When('I fill the form with the following data:', { timeout: 30000 }, async function(dataTable) {
   const rows = dataTable.hashes();
   this.formData = {};
-  
+
   // Parse field-value pairs from the data table
   for (const row of rows) {
     const fieldName = row.field;
     const value = row.value;
     this.formData[fieldName] = value;
     await this.webInputsPage.fillField(fieldName, value);
-    
+
     // Capture screenshot after each field is filled
     const screenshot = await ScreenshotHelper.captureScreenshot(this.page, `fill-${fieldName}-field`, 'step');
     if (screenshot) {
@@ -135,14 +135,14 @@ When('I fill the form with the following data:', { timeout: 30000 }, async funct
 When('I fill the form with maximum length data:', async function(dataTable) {
   const rows = dataTable.hashes();
   this.formData = {};
-  
+
   // Parse field-value pairs from the data table
   for (const row of rows) {
     const fieldName = row.field;
     const value = row.value;
     this.formData[fieldName] = value;
     await this.webInputsPage.fillField(fieldName, value);
-    
+
     // Capture screenshot after each field is filled
     const screenshot = await ScreenshotHelper.captureScreenshot(this.page, `fill-${fieldName}-max-length`, 'step');
     if (screenshot) {
@@ -154,25 +154,25 @@ When('I fill the form with maximum length data:', async function(dataTable) {
 When('I fill the form with random test data', { timeout: 30000 }, async function() {
   const randomData = TestDataGenerator.generateWebInputFormData();
   this.formData = randomData;
-  
+
   await this.webInputsPage.fillField('number', randomData.number);
   let screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'fill-number-random', 'step');
   if (screenshot) {
     AllureHelper.attachScreenshot(screenshot, `After filling number field: ${randomData.number}`, this);
   }
-  
+
   await this.webInputsPage.fillField('text', randomData.text);
   screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'fill-text-random', 'step');
   if (screenshot) {
     AllureHelper.attachScreenshot(screenshot, `After filling text field: ${randomData.text}`, this);
   }
-  
+
   await this.webInputsPage.fillField('password', randomData.password);
   screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'fill-password-random', 'step');
   if (screenshot) {
-    AllureHelper.attachScreenshot(screenshot, `After filling password field`, this);
+    AllureHelper.attachScreenshot(screenshot, 'After filling password field', this);
   }
-  
+
   await this.webInputsPage.fillField('date', randomData.date);
   screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'fill-date-random', 'step');
   if (screenshot) {
@@ -183,7 +183,7 @@ When('I fill the form with random test data', { timeout: 30000 }, async function
 When('I enter {string} in the {string} field', async function(value, fieldName) {
   await this.webInputsPage.fillField(fieldName, value);
   this.formData[fieldName] = value;
-  
+
   // Capture screenshot after field input
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, `enter-${fieldName}-field`, 'step');
   if (screenshot) {
@@ -193,7 +193,7 @@ When('I enter {string} in the {string} field', async function(value, fieldName) 
 
 When('I click the Display Inputs button', async function() {
   await this.webInputsPage.clickDisplayInputs();
-  
+
   // Capture screenshot after clicking display inputs (handled in WebInputsPage)
 });
 
@@ -213,21 +213,21 @@ When('I leave all fields empty', async function() {
 
 When('I submit the form with random data {int} times', async function(times) {
   this.submissionData = [];
-  
+
   for (let i = 0; i < times; i++) {
     const randomData = TestDataGenerator.generateWebInputFormData();
-    
+
     await this.webInputsPage.clearAllFields();
     await this.webInputsPage.fillField('number', randomData.number);
     await this.webInputsPage.fillField('text', randomData.text);
     await this.webInputsPage.fillField('password', randomData.password);
     await this.webInputsPage.fillField('date', randomData.date);
-    
+
     await this.webInputsPage.clickDisplayInputs();
-    
+
     // Wait a moment before next submission
     await this.page.waitForTimeout(1000);
-    
+
     this.submissionData.push(randomData);
   }
 });
@@ -235,7 +235,7 @@ When('I submit the form with random data {int} times', async function(times) {
 // Date field specific steps
 When('I click on the date field', async function() {
   await this.webInputsPage.clickDateField();
-  
+
   // Capture screenshot after clicking date field
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'click-date-field', 'step');
   if (screenshot) {
@@ -246,7 +246,7 @@ When('I click on the date field', async function() {
 When('I select a date from the date picker', { timeout: 30000 }, async function() {
   const selectedDate = await this.webInputsPage.selectDateFromPicker();
   this.formData.date = selectedDate;
-  
+
   // Capture screenshot after selecting date
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'select-date-picker', 'step');
   if (screenshot) {
@@ -257,7 +257,7 @@ When('I select a date from the date picker', { timeout: 30000 }, async function(
 // Form clearing steps
 When('I clear the form outputs', async function() {
   await this.webInputsPage.clickClearOutputs();
-  
+
   // Capture screenshot after clearing outputs
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'clear-outputs', 'step');
   if (screenshot) {
@@ -270,7 +270,7 @@ When('I clear the form outputs', async function() {
 
 Then('I should be on the Web inputs page', async function() {
   await this.webInputsPage.verifyPageLoaded();
-  
+
   // Capture screenshot of loaded page
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'verify-page-loaded', 'verification');
   if (screenshot) {
@@ -280,7 +280,7 @@ Then('I should be on the Web inputs page', async function() {
 
 Then('I should see the output form displayed', async function() {
   await this.webInputsPage.verifyOutputDisplayed();
-  
+
   // Capture screenshot of output display
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'verify-output-displayed', 'verification');
   if (screenshot) {
@@ -290,7 +290,7 @@ Then('I should see the output form displayed', async function() {
 
 Then('the output should match the input data', async function() {
   await this.webInputsPage.verifyOutputMatchesInput(this.formData);
-  
+
   // Capture screenshot of successful verification
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'verify-output-matches', 'verification');
   if (screenshot) {
@@ -300,7 +300,7 @@ Then('the output should match the input data', async function() {
 
 Then('the {string} output should display {string}', async function(fieldName, expectedValue) {
   await this.webInputsPage.verifyFieldOutput(fieldName, expectedValue);
-  
+
   // Capture screenshot of field verification
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, `verify-${fieldName}-output`, 'verification');
   if (screenshot) {
@@ -318,7 +318,7 @@ Then('the number field should only contain {string}', async function(expectedVal
     }
     throw new Error(`Expected number field to contain "${expectedValue}" but found "${actualValue}"`);
   }
-  
+
   // Capture screenshot of successful validation
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'number-field-validated', 'verification');
   if (screenshot) {
@@ -328,7 +328,7 @@ Then('the number field should only contain {string}', async function(expectedVal
 
 Then('I should see a date picker', { timeout: 30000 }, async function() {
   await this.webInputsPage.verifyDatePickerVisible();
-  
+
   // Capture screenshot of date picker
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'verify-date-picker', 'verification');
   if (screenshot) {
@@ -338,7 +338,7 @@ Then('I should see a date picker', { timeout: 30000 }, async function() {
 
 Then('the selected date should be displayed in the output', async function() {
   await this.webInputsPage.verifyDateOutput(this.formData.date);
-  
+
   // Capture screenshot of date output verification
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'verify-date-output', 'verification');
   if (screenshot) {
@@ -354,7 +354,7 @@ Then('the output should show empty values for all fields', async function() {
     date: ''
   };
   await this.webInputsPage.verifyOutputMatchesInput(emptyData);
-  
+
   // Capture screenshot of empty fields verification
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'verify-empty-output', 'verification');
   if (screenshot) {

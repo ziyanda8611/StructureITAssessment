@@ -38,7 +38,7 @@ When('I navigate to {string} endpoint', { timeout: 15000 }, async function(endpo
     try {
       await this.carsPage.navigateTo();
       logger.info(`Navigated to ${endpoint} endpoint`);
-      
+
       // Take screenshot after navigation
       const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'navigate-cars-endpoint', 'step');
       if (screenshot) {
@@ -62,7 +62,7 @@ When('I wait for the cars page to load', { timeout: 15000 }, async function() {
   try {
     await this.carsPage.waitForCarsPageLoad();
     logger.info('Cars page loaded successfully');
-    
+
     // Take screenshot after page load
     const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'cars-page-loaded', 'step');
     if (screenshot) {
@@ -82,7 +82,7 @@ When('I wait for the cars page to load', { timeout: 15000 }, async function() {
 When('I click on {string} hyperlink', async function(carName) {
   await this.carsPage.selectCar(carName);
   logger.info(`Clicked on ${carName} hyperlink`);
-  
+
   // Take screenshot after clicking hyperlink
   const screenshot = await ScreenshotHelper.captureScreenshot(this.page, `click-${carName.toLowerCase().replace(' ', '-')}-hyperlink`, 'step');
   if (screenshot) {
@@ -96,7 +96,7 @@ Then('the page should load successfully', async function() {
     // Quick verification that page is still accessible
     const currentUrl = await this.page.url();
     logger.info(`Page loaded successfully. Current URL: ${currentUrl}`);
-    
+
     // Take final screenshot if page is still available
     try {
       const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'page-load-success', 'verification');

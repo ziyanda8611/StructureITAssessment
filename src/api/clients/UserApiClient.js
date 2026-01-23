@@ -150,9 +150,9 @@ class UserApiClient extends BaseApiClient {
    * @returns {Promise<Object>} Password reset response
    */
   async resetPassword(token, newPassword) {
-    return await this.post('/api/auth/reset-password/confirm', { 
-      token, 
-      password: newPassword 
+    return await this.post('/api/auth/reset-password/confirm', {
+      token,
+      password: newPassword
     });
   }
 }

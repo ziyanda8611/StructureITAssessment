@@ -12,7 +12,7 @@ class Logger {
   createLogger() {
     // Create logs directory if it doesn't exist
     const logDir = path.resolve(process.cwd(), 'reports', 'logs');
-    
+
     // Define log format
     const logFormat = winston.format.combine(
       winston.format.timestamp({
@@ -40,7 +40,7 @@ class Logger {
             winston.format.simple()
           )
         }),
-        
+
         // Write to file
         new winston.transports.File({
           filename: path.join(logDir, 'error.log'),
@@ -48,14 +48,14 @@ class Logger {
           maxsize: 5242880, // 5MB
           maxFiles: 5
         }),
-        
+
         // Write all logs to combined file
         new winston.transports.File({
           filename: path.join(logDir, 'combined.log'),
           maxsize: 5242880, // 5MB
           maxFiles: 10
         }),
-        
+
         // Write test-specific logs
         new winston.transports.File({
           filename: path.join(logDir, 'tests.log'),
@@ -64,14 +64,14 @@ class Logger {
           maxFiles: 5
         })
       ],
-      
+
       // Handle exceptions
       exceptionHandlers: [
         new winston.transports.File({
           filename: path.join(logDir, 'exceptions.log')
         })
       ],
-      
+
       // Handle rejections
       rejectionHandlers: [
         new winston.transports.File({
@@ -130,19 +130,19 @@ class Logger {
       timestamp: new Date().toISOString(),
       ...meta
     };
-    
+
     switch (status) {
-      case 'started':
-        this.info(`Step started: ${stepName}`, stepInfo);
-        break;
-      case 'passed':
-        this.info(`Step passed: ${stepName}`, stepInfo);
-        break;
-      case 'failed':
-        this.error(`Step failed: ${stepName}`, stepInfo);
-        break;
-      default:
-        this.info(`Step ${status}: ${stepName}`, stepInfo);
+    case 'started':
+      this.info(`Step started: ${stepName}`, stepInfo);
+      break;
+    case 'passed':
+      this.info(`Step passed: ${stepName}`, stepInfo);
+      break;
+    case 'failed':
+      this.error(`Step failed: ${stepName}`, stepInfo);
+      break;
+    default:
+      this.info(`Step ${status}: ${stepName}`, stepInfo);
     }
   }
 
@@ -159,19 +159,19 @@ class Logger {
       timestamp: new Date().toISOString(),
       ...meta
     };
-    
+
     switch (status) {
-      case 'started':
-        this.info(`Scenario started: ${scenarioName}`, scenarioInfo);
-        break;
-      case 'passed':
-        this.info(`Scenario passed: ${scenarioName}`, scenarioInfo);
-        break;
-      case 'failed':
-        this.error(`Scenario failed: ${scenarioName}`, scenarioInfo);
-        break;
-      default:
-        this.info(`Scenario ${status}: ${scenarioName}`, scenarioInfo);
+    case 'started':
+      this.info(`Scenario started: ${scenarioName}`, scenarioInfo);
+      break;
+    case 'passed':
+      this.info(`Scenario passed: ${scenarioName}`, scenarioInfo);
+      break;
+    case 'failed':
+      this.error(`Scenario failed: ${scenarioName}`, scenarioInfo);
+      break;
+    default:
+      this.info(`Scenario ${status}: ${scenarioName}`, scenarioInfo);
     }
   }
 
@@ -195,7 +195,7 @@ class Logger {
       },
       timestamp: new Date().toISOString()
     };
-    
+
     this.info(`API Call: ${method} ${url}`, apiInfo);
   }
 
@@ -213,7 +213,7 @@ class Logger {
       timestamp: new Date().toISOString(),
       ...meta
     };
-    
+
     this.info(`Performance: ${operation} took ${duration}ms`, perfInfo);
   }
 

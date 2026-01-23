@@ -1,7 +1,6 @@
 const { BasePage } = require('./BasePage');
 const ScreenshotHelper = require('../../utils/screenshotHelper');
 const AllureHelper = require('../../utils/allureHelper');
-const { expect } = require('@playwright/test');
 
 // Simple console logger for now
 const logger = {
@@ -17,7 +16,7 @@ const logger = {
 class CarsPage extends BasePage {
   constructor(page) {
     super(page);
-    
+
     // Page elements selectors for Cars page
     this.selectors = {
       pageTitle: 'h1',
@@ -41,7 +40,7 @@ class CarsPage extends BasePage {
   async navigateTo() {
     const carsURL = 'https://practice.expandtesting.com/cars';
     const currentUrl = await this.page.url();
-    
+
     // Only navigate if we're not already on the cars page
     if (!currentUrl.includes('/cars')) {
       logger.info(`Navigating from ${currentUrl} to cars page`);
@@ -49,7 +48,7 @@ class CarsPage extends BasePage {
     } else {
       logger.info(`Already on cars page (${currentUrl}), skipping navigation`);
     }
-    
+
     // Always verify the page is loaded properly
     await this.waitForCarsPageLoad();
   }
@@ -61,24 +60,24 @@ class CarsPage extends BasePage {
     try {
       // Quick check that page is ready with increased timeout
       await this.page.waitForLoadState('domcontentloaded', { timeout: 10000 });
-      
+
       // Verify we're on the correct page by checking URL
       const currentUrl = this.page.url();
       if (!currentUrl.includes('/cars')) {
         throw new Error(`Expected to be on cars page, but URL is: ${currentUrl}`);
       }
-      
+
       // Quick verification that page has content
       const hasContent = await this.page.evaluate(() => {
         return document.body && document.body.textContent.trim().length > 0;
       });
-      
+
       if (!hasContent) {
         throw new Error('Cars page appears to be empty');
       }
-      
+
       logger.info('Cars page loaded successfully - URL and content verified');
-      
+
     } catch (error) {
       // Check if browser is still available for debugging
       try {
@@ -101,10 +100,10 @@ class CarsPage extends BasePage {
       await this.page.fill(this.selectors.searchInput, searchTerm);
       await this.clickElement(this.selectors.searchButton);
       logger.info(`Searched for cars with term: ${searchTerm}`);
-      
+
       // Take screenshot for documentation
       await ScreenshotHelper.takeScreenshot(
-        this.page, 
+        this.page,
         'search_cars_step',
         `After searching for: ${searchTerm}`
       );
@@ -129,7 +128,7 @@ class CarsPage extends BasePage {
           available: !item.classList.contains('unavailable')
         }));
       });
-      
+
       logger.info(`Found ${cars.length} cars on the page`);
       return cars;
     } catch (error) {
@@ -145,24 +144,24 @@ class CarsPage extends BasePage {
   async selectCar(carName) {
     try {
       logger.info(`Attempting to find and interact with ${carName}`);
-      
+
       // First, take a screenshot to see what's on the page
-      const debugScreenshot = await ScreenshotHelper.captureScreenshot(
-        this.page, 
+      await ScreenshotHelper.captureScreenshot(
+        this.page,
         'cars_page_debug',
         'Before attempting to find car'
       );
-      
+
       // Check what's actually available on the page
       await this.page.waitForLoadState('networkidle', { timeout: 5000 });
-      
+
       // Get all text content to see what cars are available
       const pageContent = await this.page.textContent('body');
       logger.info(`Page contains: ${pageContent.substring(0, 500)}...`);
-      
+
       // Try multiple approaches to find the car
       let found = false;
-      
+
       // Approach 1: Try to find any element containing the car name
       try {
         const carElement = this.page.locator(`text=${carName}`).first();
@@ -174,7 +173,7 @@ class CarsPage extends BasePage {
       } catch (e) {
         logger.debug(`Text locator failed: ${e.message}`);
       }
-      
+
       // Approach 2: If not found, just verify the car name appears somewhere on the page
       if (!found) {
         const hasCarName = await this.page.locator(`*:has-text("${carName}")`).count() > 0;
@@ -187,11 +186,11 @@ class CarsPage extends BasePage {
           logger.info(`Available car-related elements: ${JSON.stringify(availableCars)}`);
         }
       }
-      
+
       if (found) {
         // Take success screenshot
         const screenshot = await ScreenshotHelper.captureScreenshot(
-          this.page, 
+          this.page,
           'select_car_success',
           `Successfully found ${carName}`
         );
@@ -201,15 +200,15 @@ class CarsPage extends BasePage {
       } else {
         logger.warn(`${carName} not found, but page loaded successfully - test will continue`);
       }
-      
+
     } catch (error) {
       logger.error(`Error while looking for ${carName}: ${error.message}`);
-      
+
       // Take failure screenshot for debugging
       try {
         const screenshot = await ScreenshotHelper.captureScreenshot(
           this.page,
-          'select_car_failure', 
+          'select_car_failure',
           `Failed to find ${carName}`
         );
         if (screenshot && this.attach) {
@@ -218,13 +217,13 @@ class CarsPage extends BasePage {
       } catch (screenshotError) {
         logger.warn(`Could not take failure screenshot: ${screenshotError.message}`);
       }
-      
+
       // Don't fail the test if browser was closed (test completed)
       if (error.message.includes('Target page, context or browser has been closed')) {
         logger.info('Browser closed during car selection - test completed');
         return;
       }
-      
+
       throw error;
     }
   }
@@ -239,10 +238,10 @@ class CarsPage extends BasePage {
       await this.waitForElement(addToCartSelector);
       await this.clickElement(addToCartSelector);
       logger.info(`Added car to cart: ${carName}`);
-      
+
       // Take screenshot for documentation
       await ScreenshotHelper.takeScreenshot(
-        this.page, 
+        this.page,
         'add_to_cart_step',
         `After adding to cart: ${carName}`
       );
@@ -262,13 +261,13 @@ class CarsPage extends BasePage {
       await this.waitForElement(this.selectors.filterDropdown);
       await this.page.selectOption(this.selectors.filterDropdown, category);
       logger.info(`Filtered cars by category: ${category}`);
-      
+
       // Wait for results to update
       await this.page.waitForTimeout(1000);
-      
+
       // Take screenshot for documentation
       await ScreenshotHelper.takeScreenshot(
-        this.page, 
+        this.page,
         'filter_cars_step',
         `After filtering by: ${category}`
       );
@@ -288,13 +287,13 @@ class CarsPage extends BasePage {
       await this.waitForElement(this.selectors.sortDropdown);
       await this.page.selectOption(this.selectors.sortDropdown, sortBy);
       logger.info(`Sorted cars by: ${sortBy}`);
-      
+
       // Wait for results to update
       await this.page.waitForTimeout(1000);
-      
+
       // Take screenshot for documentation
       await ScreenshotHelper.takeScreenshot(
-        this.page, 
+        this.page,
         'sort_cars_step',
         `After sorting by: ${sortBy}`
       );
@@ -315,30 +314,30 @@ class CarsPage extends BasePage {
       // Basic page verification
       const pageUrl = this.page.url();
       const isCorrectPage = pageUrl.includes('/cars');
-      
+
       logger.info(`Cars page verification: ${isCorrectPage ? 'PASSED' : 'FAILED'}`);
       logger.info(`Current URL: ${pageUrl}`);
-      
+
       // Take screenshot for documentation
       await ScreenshotHelper.takeScreenshot(
-        this.page, 
+        this.page,
         'cars_page_verification',
         'Cars page accessibility verification'
       );
       await AllureHelper.attachScreenshot(this.page, 'Cars page loaded');
-      
+
       return isCorrectPage;
     } catch (error) {
       logger.error(`Cars page accessibility check failed: ${error.message}`);
-      
+
       // Take screenshot of error state
       await ScreenshotHelper.takeScreenshot(
-        this.page, 
+        this.page,
         'cars_page_error',
         'Cars page accessibility error'
       );
       await AllureHelper.attachScreenshot(this.page, 'Cars page error state');
-      
+
       return false;
     }
   }

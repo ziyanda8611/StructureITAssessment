@@ -20,17 +20,17 @@ class CommonUtils {
    */
   static async retry(operation, maxRetries = 3, baseDelay = 1000) {
     let lastError;
-    
+
     for (let i = 0; i <= maxRetries; i++) {
       try {
         return await operation();
       } catch (error) {
         lastError = error;
-        
+
         if (i === maxRetries) {
           throw lastError;
         }
-        
+
         const delay = baseDelay * Math.pow(2, i);
         await this.wait(delay);
       }
@@ -243,7 +243,7 @@ class CommonUtils {
   static setNestedProperty(obj, path, value) {
     const keys = path.split('.');
     let current = obj;
-    
+
     for (let i = 0; i < keys.length - 1; i++) {
       const key = keys[i];
       if (!current[key] || typeof current[key] !== 'object') {
@@ -251,7 +251,7 @@ class CommonUtils {
       }
       current = current[key];
     }
-    
+
     current[keys[keys.length - 1]] = value;
   }
 

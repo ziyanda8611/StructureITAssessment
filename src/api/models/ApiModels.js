@@ -30,7 +30,7 @@ export class EchoRequest {
    */
   validateForSubmission() {
     const missingFields = [];
-    
+
     if (!this.name || this.name.trim() === '') {
       missingFields.push('name');
     }
@@ -52,7 +52,7 @@ export class EchoResponse {
    * @returns {boolean} True if valid
    */
   isValid() {
-    return this.message !== '' && 
+    return this.message !== '' &&
            typeof this.message === 'string' &&
            this.message.startsWith('Hi ');
   }
@@ -103,8 +103,8 @@ export class Car {
    * @returns {boolean} True if valid
    */
   isValid() {
-    return this.id !== null && 
-           this.name !== '' && 
+    return this.id !== null &&
+           this.name !== '' &&
            this.price !== '' &&
            typeof this.id === 'number' &&
            typeof this.name === 'string' &&
@@ -185,7 +185,7 @@ export class CarsResponse {
   constructor(responseData = {}) {
     // Handle nested structure: { data: { cars: [...] } }
     let carsData = [];
-    
+
     if (responseData.data && responseData.data.cars) {
       carsData = responseData.data.cars;
     } else if (Array.isArray(responseData.data)) {
@@ -203,7 +203,7 @@ export class CarsResponse {
    * @returns {boolean} True if valid
    */
   isValid() {
-    return Array.isArray(this.cars) && 
+    return Array.isArray(this.cars) &&
            this.cars.length > 0 &&
            this.cars.every(car => car.isValid());
   }

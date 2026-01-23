@@ -7,7 +7,7 @@ const { expect } = require('@playwright/test');
 class PracticeHomePage extends BasePage {
   constructor(page) {
     super(page);
-    
+
     // Page elements selectors
     this.selectors = {
       demosMenu: 'a[data-bs-toggle="dropdown"]',

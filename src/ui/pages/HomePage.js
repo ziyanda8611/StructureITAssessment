@@ -7,7 +7,7 @@ const { expect } = require('@playwright/test');
 class HomePage extends BasePage {
   constructor(page) {
     super(page);
-    
+
     // Page elements selectors
     this.selectors = {
       header: '.header',

@@ -50,7 +50,7 @@ Given('the API client is initialized', function() {
   carsApiSteps.initialize();
   expect(carsApiSteps.carsApiClient).toBeDefined();
   logger.info('API client initialization verified');
-  
+
   // Attach initialization details to Allure
   const initDetails = {
     baseURL: process.env.BASE_URL || 'https://practice.expandtesting.com',
@@ -58,7 +58,7 @@ Given('the API client is initialized', function() {
     environment: process.env.NODE_ENV || 'test',
     timestamp: new Date().toISOString()
   };
-  
+
   try {
     if (typeof this.attach === 'function') {
       this.attach(JSON.stringify(initDetails, null, 2), 'application/json');
@@ -71,24 +71,24 @@ Given('the API client is initialized', function() {
 // When steps
 When('I send a GET request to {string}', async function(endpoint) {
   carsApiSteps.requestStartTime = Date.now();
-  
+
   if (endpoint === '/api/cars') {
     carsApiSteps.response = await carsApiSteps.carsApiClient.getAllCars();
   } else {
     throw new Error(`Endpoint ${endpoint} is not supported. Only '/api/cars' endpoint is available.`);
   }
-  
+
   carsApiSteps.measureResponseTime(carsApiSteps.requestStartTime);
-  
+
   // Handle the actual API response structure - cars are in data.cars
   if (carsApiSteps.response.data && carsApiSteps.response.data.cars) {
     carsApiSteps.responseData = carsApiSteps.response.data.cars;
   } else {
     carsApiSteps.responseData = carsApiSteps.response.data;
   }
-  
+
   logger.info(`API request sent to: ${endpoint}, Status: ${carsApiSteps.response.status}`);
-  
+
   // Attach response details to Allure
   const responseDetails = {
     endpoint: endpoint,
@@ -100,7 +100,7 @@ When('I send a GET request to {string}', async function(endpoint) {
     rawData: carsApiSteps.response.data,
     processedData: carsApiSteps.responseData
   };
-  
+
   try {
     if (typeof this.attach === 'function') {
       this.attach(JSON.stringify(responseDetails, null, 2), 'application/json');
@@ -125,7 +125,7 @@ Then('the response should contain cars data', function() {
   expect(carsApiSteps.responseData).toBeDefined();
   expect(Array.isArray(carsApiSteps.responseData)).toBe(true);
   logger.info(`Response contains ${carsApiSteps.responseData.length} cars`);
-  
+
   // Attach cars data summary to Allure
   const carsSummary = {
     totalCars: carsApiSteps.responseData.length,
@@ -133,7 +133,7 @@ Then('the response should contain cars data', function() {
     allCarsBrands: [...new Set(carsApiSteps.responseData.map(car => car.brand))],
     timestamp: new Date().toISOString()
   };
-  
+
   try {
     if (typeof this.attach === 'function') {
       this.attach(JSON.stringify(carsSummary, null, 2), 'application/json');
@@ -145,17 +145,17 @@ Then('the response should contain cars data', function() {
 
 Then('the cars data should be valid', function() {
   // Validate cars array manually since the API might not have a validateCarsArray method
-  const isValid = Array.isArray(carsApiSteps.responseData) && 
-    carsApiSteps.responseData.every(car => 
+  const isValid = Array.isArray(carsApiSteps.responseData) &&
+    carsApiSteps.responseData.every(car =>
       car.id && car.name && car.price &&
       typeof car.id === 'number' &&
       typeof car.name === 'string' &&
       typeof car.price === 'string'
     );
-  
+
   expect(isValid).toBe(true);
   logger.info('Cars data validation passed');
-  
+
   // Attach validation details to Allure
   const validationDetails = {
     isValid: isValid,
@@ -173,7 +173,7 @@ Then('the cars data should be valid', function() {
     })),
     timestamp: new Date().toISOString()
   };
-  
+
   try {
     if (typeof this.attach === 'function') {
       this.attach(JSON.stringify(validationDetails, null, 2), 'application/json');
@@ -186,25 +186,25 @@ Then('the cars data should be valid', function() {
 Then('each car should have required fields', function() {
   const requiredFields = ['id', 'name', 'price']; // Match actual API response
   const fieldValidation = [];
-  
+
   carsApiSteps.responseData.forEach((car, index) => {
     const carValidation = { carIndex: index, carId: car.id, missingFields: [] };
-    
+
     requiredFields.forEach(field => {
       expect(car).toHaveProperty(field);
       expect(car[field]).toBeDefined();
       expect(car[field]).not.toBe('');
-      
+
       if (!car[field] || car[field] === '') {
         carValidation.missingFields.push(field);
       }
     });
-    
+
     fieldValidation.push(carValidation);
   });
-  
+
   logger.info('All cars have required fields (id, name, price)');
-  
+
   // Attach field validation details to Allure
   const fieldValidationSummary = {
     requiredFields: requiredFields,
@@ -213,7 +213,7 @@ Then('each car should have required fields', function() {
     allValid: fieldValidation.every(car => car.missingFields.length === 0),
     timestamp: new Date().toISOString()
   };
-  
+
   try {
     if (typeof this.attach === 'function') {
       this.attach(JSON.stringify(fieldValidationSummary, null, 2), 'application/json');
@@ -237,11 +237,11 @@ Then('the response should contain an array of cars', function() {
 
 Then('each car should have {string} field', function(fieldName) {
   const fieldValidation = [];
-  
+
   carsApiSteps.responseData.forEach((car, index) => {
     expect(car).toHaveProperty(fieldName);
     expect(car[fieldName]).toBeDefined();
-    
+
     fieldValidation.push({
       carIndex: index,
       carId: car.id,
@@ -251,9 +251,9 @@ Then('each car should have {string} field', function(fieldName) {
       isDefined: car[fieldName] !== undefined
     });
   });
-  
+
   logger.info(`All cars have ${fieldName} field`);
-  
+
   // Attach field validation details to Allure
   const fieldSummary = {
     fieldName: fieldName,
@@ -263,7 +263,7 @@ Then('each car should have {string} field', function(fieldName) {
     uniqueValues: [...new Set(carsApiSteps.responseData.map(car => car[fieldName]))],
     timestamp: new Date().toISOString()
   };
-  
+
   try {
     if (typeof this.attach === 'function') {
       this.attach(JSON.stringify(fieldSummary, null, 2), 'application/json');
@@ -272,23 +272,6 @@ Then('each car should have {string} field', function(fieldName) {
     console.log(`${fieldName} Field Validation:`, JSON.stringify(fieldSummary, null, 2));
   }
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 Then('the response time should be less than {int}ms', function(maxTime) {
@@ -311,7 +294,7 @@ Then('each car brand should be a non-empty string', function() {
     expect(car.name.length).toBeGreaterThan(0);
   });
   logger.info('All car names are non-empty strings');
-  
+
   // Attach name validation details to Allure
   const nameDetails = {
     fieldChecked: 'name (as brand proxy)',
@@ -319,7 +302,7 @@ Then('each car brand should be a non-empty string', function() {
     carNames: carsApiSteps.responseData.map(car => car.name),
     timestamp: new Date().toISOString()
   };
-  
+
   try {
     if (typeof this.attach === 'function') {
       this.attach(JSON.stringify(nameDetails, null, 2), 'application/json');
@@ -336,7 +319,7 @@ Then('each car model should be a non-empty string', function() {
     expect(car.name.length).toBeGreaterThan(0);
   });
   logger.info('All car models (names) are non-empty strings');
-  
+
   // Attach model validation details to Allure
   const modelDetails = {
     fieldChecked: 'name (as model proxy)',
@@ -344,7 +327,7 @@ Then('each car model should be a non-empty string', function() {
     carModels: carsApiSteps.responseData.map(car => car.name),
     timestamp: new Date().toISOString()
   };
-  
+
   try {
     if (typeof this.attach === 'function') {
       this.attach(JSON.stringify(modelDetails, null, 2), 'application/json');
@@ -375,7 +358,7 @@ Then('if price is present, it should be a positive number', function() {
     }
   });
   logger.info('All present price values are positive numbers');
-  
+
   // Attach price validation details to Allure
   const priceDetails = {
     totalCarsChecked: carsApiSteps.responseData.length,
@@ -387,7 +370,7 @@ Then('if price is present, it should be a positive number', function() {
     })),
     timestamp: new Date().toISOString()
   };
-  
+
   try {
     if (typeof this.attach === 'function') {
       this.attach(JSON.stringify(priceDetails, null, 2), 'application/json');
@@ -400,7 +383,7 @@ Then('if price is present, it should be a positive number', function() {
 Then('all brand-specific requests should be successful or return {int}', function(allowedStatus) {
   // Since we don't store brand results anymore, we just log that the test expects this behavior
   logger.info(`Brand-specific requests are expected to be successful or return ${allowedStatus} (typically 404 since API doesn't support brand endpoints)`);
-  
+
   // Attach expected behavior to Allure
   const expectedBehavior = {
     expectation: 'Brand-specific requests should be successful or return specific status',
@@ -409,7 +392,7 @@ Then('all brand-specific requests should be successful or return {int}', functio
     actualBehavior: 'Most brand requests return 404',
     timestamp: new Date().toISOString()
   };
-  
+
   try {
     if (typeof this.attach === 'function') {
       this.attach(JSON.stringify(expectedBehavior, null, 2), 'application/json');
@@ -422,7 +405,7 @@ Then('all brand-specific requests should be successful or return {int}', functio
 Then('all type-specific requests should be successful or return {int}', function(allowedStatus) {
   // Since we don't store type results anymore, we just log that the test expects this behavior
   logger.info(`Type-specific requests are expected to be successful or return ${allowedStatus} (typically 404 since API doesn't support type endpoints)`);
-  
+
   // Attach expected behavior to Allure
   const expectedBehavior = {
     expectation: 'Type-specific requests should be successful or return specific status',
@@ -431,7 +414,7 @@ Then('all type-specific requests should be successful or return {int}', function
     actualBehavior: 'Most type requests return 404',
     timestamp: new Date().toISOString()
   };
-  
+
   try {
     if (typeof this.attach === 'function') {
       this.attach(JSON.stringify(expectedBehavior, null, 2), 'application/json');

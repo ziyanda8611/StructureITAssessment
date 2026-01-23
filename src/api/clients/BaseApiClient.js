@@ -13,7 +13,7 @@ class BaseApiClient {
       'Content-Type': 'application/json',
       'Accept': 'application/json'
     };
-    
+
     // Create axios instance with default config
     this.client = axios.create({
       baseURL: this.baseURL,
@@ -218,7 +218,7 @@ class BaseApiClient {
       statusText: error.response?.statusText,
       data: error.response?.data
     };
-    
+
     logger.error(`API ${method} ${endpoint} failed:`, errorInfo);
   }
 
