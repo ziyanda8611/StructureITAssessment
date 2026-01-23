@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+out/
+
+# Test reports and generated files
+allure-results/
+allure-report/
+coverage/
+reports/
+playwright-report/
+test-results/
+
+# Generated report files
+eslint-report.json
+*.report.json
+
+# Package manager files
+package-lock.json
+
+# IDE files
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment files
+.env
+.env.local
+.env.production
+.env.staging
