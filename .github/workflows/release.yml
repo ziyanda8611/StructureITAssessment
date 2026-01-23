@@ -31,7 +31,6 @@ jobs:
     - name: Run Complete Test Suite
       run: npm run test:all
       env:
-        NODE_OPTIONS: ''
         HEADLESS: 'true'
 
     - name: Generate Release Test Report

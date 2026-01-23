@@ -27,8 +27,6 @@ jobs:
 
     - name: Run API Tests
       run: npm run test:api:all
-      env:
-        NODE_OPTIONS: ''
 
     - name: Generate API Test Report
       if: always()
@@ -68,7 +66,6 @@ jobs:
     - name: Run UI Tests
       run: npm run test:ui:all
       env:
-        NODE_OPTIONS: ''
         HEADLESS: 'true'
 
     - name: Generate UI Test Report
