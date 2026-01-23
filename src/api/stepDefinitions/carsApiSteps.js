@@ -136,7 +136,7 @@ Then('the response should contain cars data', function () {
   const carsSummary = {
     totalCars: carsApiSteps.responseData.length,
     sampleCars: carsApiSteps.responseData.slice(0, 3), // First 3 cars as sample
-    allCarsBrands: [...new Set(carsApiSteps.responseData.map(car => car.brand))],
+    allCarNames: [...new Set(carsApiSteps.responseData.map(car => car.name))],
     timestamp: new Date().toISOString()
   };
 

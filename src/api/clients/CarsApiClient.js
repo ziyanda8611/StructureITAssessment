@@ -62,24 +62,39 @@ class CarsApiClient extends BaseApiClient {
     const mockCars = [
       {
         id: 1,
-        brand: 'Toyota',
-        model: 'Corolla',
-        year: 2023,
-        type: 'Sedan'
+        image: '/img/cars/golf.png',
+        name: 'VW Golf',
+        price: '€25,000'
       },
       {
         id: 2,
-        brand: 'Honda',
-        model: 'Civic',
-        year: 2023,
-        type: 'Sedan'
+        image: '/img/cars/polo.png',
+        name: 'VW Polo',
+        price: '€20,000'
       },
       {
         id: 3,
-        brand: 'Ford',
-        model: 'Explorer',
-        year: 2023,
-        type: 'SUV'
+        image: '/img/cars/clio.png',
+        name: 'Renault Clio',
+        price: '€18,000'
+      },
+      {
+        id: 4,
+        image: '/img/cars/megane.png',
+        name: 'Renault Megane',
+        price: '€24,000'
+      },
+      {
+        id: 5,
+        image: '/img/cars/fiat-panda.png',
+        name: 'Fiat Panda',
+        price: '€15,000'
+      },
+      {
+        id: 6,
+        image: '/img/cars/fiat-500.png',
+        name: 'Fiat 500',
+        price: '€19,000'
       }
     ];
 
@@ -87,7 +102,7 @@ class CarsApiClient extends BaseApiClient {
       status: 200,
       data: {
         cars: mockCars,
-        total: mockCars.length
+        status: 'success'
       },
       headers: {
         'content-type': 'application/json'
