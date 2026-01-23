@@ -44,9 +44,9 @@ class Config {
     this.traceOnRetry = process.env.TRACE_ON_RETRY === 'true'
 
     // API Configuration
-    this.apiTimeout = parseInt(process.env.API_TIMEOUT) || 30000
+    this.apiTimeout = parseInt(process.env.API_TIMEOUT) || 60000 // Increased from 30s to 60s
     this.apiRetryCount = parseInt(process.env.API_RETRY_COUNT) || 3
-    this.requestTimeout = parseInt(process.env.REQUEST_TIMEOUT) || 10000
+    this.requestTimeout = parseInt(process.env.REQUEST_TIMEOUT) || 20000 // Increased from 10s to 20s
 
     // Authentication
     this.defaultUser = {

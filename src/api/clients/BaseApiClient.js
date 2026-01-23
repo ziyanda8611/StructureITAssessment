@@ -8,7 +8,7 @@ const { logger } = require('../../utils/logger.js')
 class BaseApiClient {
   constructor(baseURL = process.env.API_BASE_URL) {
     this.baseURL = baseURL
-    this.timeout = 30000
+    this.timeout = parseInt(process.env.API_TIMEOUT) || 60000 // Increased from 30s to 60s
     this.headers = {
       'Content-Type': 'application/json',
       Accept: 'application/json'
@@ -99,21 +99,7 @@ class BaseApiClient {
    * @returns {Promise<Object>} Response data
    */
   async get(endpoint, params = {}, config = {}) {
-    try {
-      const response = await this.client.get(endpoint, {
-        params,
-        ...config
-      })
-      return {
-        status: response.status,
-        statusText: response.statusText,
-        headers: response.headers,
-        data: response.data
-      }
-    } catch (error) {
-      this.handleError(error, 'GET', endpoint)
-      throw error
-    }
+    return this.makeRequestWithRetry('GET', endpoint, undefined, { params, ...config })
   }
 
   /**
@@ -124,18 +110,7 @@ class BaseApiClient {
    * @returns {Promise<Object>} Response data
    */
   async post(endpoint, data = {}, config = {}) {
-    try {
-      const response = await this.client.post(endpoint, data, config)
-      return {
-        status: response.status,
-        statusText: response.statusText,
-        headers: response.headers,
-        data: response.data
-      }
-    } catch (error) {
-      this.handleError(error, 'POST', endpoint)
-      throw error
-    }
+    return this.makeRequestWithRetry('POST', endpoint, data, config)
   }
 
   /**
@@ -146,18 +121,119 @@ class BaseApiClient {
    * @returns {Promise<Object>} Response data
    */
   async put(endpoint, data = {}, config = {}) {
-    try {
-      const response = await this.client.put(endpoint, data, config)
-      return {
-        status: response.status,
-        statusText: response.statusText,
-        headers: response.headers,
-        data: response.data
+    return this.makeRequestWithRetry('PUT', endpoint, data, config)
+  }
+
+  /**
+   * Retry mechanism with exponential backoff
+   * @param {string} method - HTTP method
+   * @param {string} endpoint - API endpoint
+   * @param {Object} data - Request data
+   * @param {Object} config - Request config
+   * @param {number} maxRetries - Maximum number of retries
+   * @returns {Promise<Object>} Response data
+   */
+  async makeRequestWithRetry(method, endpoint, data = undefined, config = {}, maxRetries = 3) {
+    for (let attempt = 1; attempt <= maxRetries; attempt++) {
+      try {
+        let response
+        
+        switch (method.toUpperCase()) {
+          case 'GET':
+            response = await this.client.get(endpoint, config)
+            break
+          case 'POST':
+            response = await this.client.post(endpoint, data, config)
+            break
+          case 'PUT':
+            response = await this.client.put(endpoint, data, config)
+            break
+          case 'PATCH':
+            response = await this.client.patch(endpoint, data, config)
+            break
+          case 'DELETE':
+            response = await this.client.delete(endpoint, config)
+            break
+          default:
+            throw new Error(`Unsupported HTTP method: ${method}`)
+        }
+
+        return {
+          status: response.status,
+          statusText: response.statusText,
+          headers: response.headers,
+          data: response.data
+        }
+      } catch (error) {
+        const isLastAttempt = attempt === maxRetries
+        const shouldRetry = this.shouldRetry(error, attempt)
+        
+        if (isLastAttempt || !shouldRetry) {
+          this.handleError(error, method, endpoint)
+          throw error
+        }
+
+        const delay = this.calculateRetryDelay(attempt)
+        logger.warn(`Request failed (attempt ${attempt}/${maxRetries}), retrying in ${delay}ms...`, {
+          endpoint,
+          method,
+          error: error.message
+        })
+        
+        await this.delay(delay)
       }
-    } catch (error) {
-      this.handleError(error, 'PUT', endpoint)
-      throw error
     }
+  }
+
+  /**
+   * Determine if request should be retried
+   * @param {Error} error - Request error
+   * @param {number} attempt - Current attempt number
+   * @returns {boolean} Whether to retry
+   */
+  shouldRetry(error, attempt) {
+    // Retry on timeout errors
+    if (error.code === 'ECONNABORTED' || error.message.includes('timeout')) {
+      return true
+    }
+    
+    // Retry on network errors
+    if (error.code === 'ECONNRESET' || error.code === 'ENOTFOUND' || error.code === 'ECONNREFUSED') {
+      return true
+    }
+    
+    // Retry on 5xx server errors
+    if (error.response && error.response.status >= 500) {
+      return true
+    }
+    
+    // Retry on 429 (rate limiting)
+    if (error.response && error.response.status === 429) {
+      return true
+    }
+    
+    return false
+  }
+
+  /**
+   * Calculate retry delay using exponential backoff
+   * @param {number} attempt - Current attempt number
+   * @returns {number} Delay in milliseconds
+   */
+  calculateRetryDelay(attempt) {
+    const baseDelay = 1000 // 1 second
+    const maxDelay = 10000 // 10 seconds
+    const exponentialDelay = baseDelay * Math.pow(2, attempt - 1)
+    return Math.min(exponentialDelay, maxDelay)
+  }
+
+  /**
+   * Delay utility function
+   * @param {number} ms - Milliseconds to wait
+   * @returns {Promise<void>}
+   */
+  async delay(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms))
   }
 
   /**
@@ -168,18 +244,7 @@ class BaseApiClient {
    * @returns {Promise<Object>} Response data
    */
   async patch(endpoint, data = {}, config = {}) {
-    try {
-      const response = await this.client.patch(endpoint, data, config)
-      return {
-        status: response.status,
-        statusText: response.statusText,
-        headers: response.headers,
-        data: response.data
-      }
-    } catch (error) {
-      this.handleError(error, 'PATCH', endpoint)
-      throw error
-    }
+    return this.makeRequestWithRetry('PATCH', endpoint, data, config)
   }
 
   /**
@@ -189,18 +254,7 @@ class BaseApiClient {
    * @returns {Promise<Object>} Response data
    */
   async delete(endpoint, config = {}) {
-    try {
-      const response = await this.client.delete(endpoint, config)
-      return {
-        status: response.status,
-        statusText: response.statusText,
-        headers: response.headers,
-        data: response.data
-      }
-    } catch (error) {
-      this.handleError(error, 'DELETE', endpoint)
-      throw error
-    }
+    return this.makeRequestWithRetry('DELETE', endpoint, undefined, config)
   }
 
   /**
