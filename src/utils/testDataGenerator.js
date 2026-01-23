@@ -147,48 +147,48 @@ class TestDataGenerator {
    */
   static generateField(type, options = {}) {
     switch (type) {
-    case 'email':
-      return faker.internet.email().toLowerCase();
-    case 'username':
-      return faker.internet.username().toLowerCase();
-    case 'password':
-      return faker.internet.password(options);
-    case 'phone':
-      return faker.phone.number();
-    case 'url':
-      return faker.internet.url();
-    case 'uuid':
-      return faker.string.uuid();
-    case 'date':
-      return faker.date.recent(options);
-    case 'number':
-      return faker.number.int(options);
-    case 'decimal':
-      return faker.number.float(options);
-    case 'text':
-      return faker.lorem.sentence(options);
-    case 'name':
-      return faker.person.fullName();
-    case 'address':
-      return faker.location.streetAddress();
-    case 'city':
-      return faker.location.city();
-    case 'country':
-      return faker.location.country();
-    case 'zipcode':
-      return faker.location.zipCode();
-    case 'company':
-      return faker.company.name();
-    case 'boolean':
-      return faker.datatype.boolean();
-    case 'color':
-      return faker.color.human();
-    case 'currency':
-      return faker.finance.currencyCode();
-    case 'creditCard':
-      return faker.finance.creditCardNumber();
-    default:
-      return faker.string.alphanumeric(10);
+      case 'email':
+        return faker.internet.email().toLowerCase();
+      case 'username':
+        return faker.internet.username().toLowerCase();
+      case 'password':
+        return faker.internet.password(options);
+      case 'phone':
+        return faker.phone.number();
+      case 'url':
+        return faker.internet.url();
+      case 'uuid':
+        return faker.string.uuid();
+      case 'date':
+        return faker.date.recent(options);
+      case 'number':
+        return faker.number.int(options);
+      case 'decimal':
+        return faker.number.float(options);
+      case 'text':
+        return faker.lorem.sentence(options);
+      case 'name':
+        return faker.person.fullName();
+      case 'address':
+        return faker.location.streetAddress();
+      case 'city':
+        return faker.location.city();
+      case 'country':
+        return faker.location.country();
+      case 'zipcode':
+        return faker.location.zipCode();
+      case 'company':
+        return faker.company.name();
+      case 'boolean':
+        return faker.datatype.boolean();
+      case 'color':
+        return faker.color.human();
+      case 'currency':
+        return faker.finance.currencyCode();
+      case 'creditCard':
+        return faker.finance.creditCardNumber();
+      default:
+        return faker.string.alphanumeric(10);
     }
   }
 
@@ -214,25 +214,25 @@ class TestDataGenerator {
       const constraint = constraints[field];
 
       switch (constraint.type) {
-      case 'string':
-        data[field] = faker.string.alphanumeric({
-          length: { min: constraint.minLength || 1, max: constraint.maxLength || 50 }
-        });
-        break;
-      case 'number':
-        data[field] = faker.number.int({
-          min: constraint.min || 0,
-          max: constraint.max || 1000
-        });
-        break;
-      case 'email':
-        data[field] = faker.internet.email().toLowerCase();
-        break;
-      case 'required':
-        data[field] = constraint.value || faker.string.alphanumeric(10);
-        break;
-      default:
-        data[field] = this.generateField(constraint.type, constraint.options);
+        case 'string':
+          data[field] = faker.string.alphanumeric({
+            length: { min: constraint.minLength || 1, max: constraint.maxLength || 50 }
+          });
+          break;
+        case 'number':
+          data[field] = faker.number.int({
+            min: constraint.min || 0,
+            max: constraint.max || 1000
+          });
+          break;
+        case 'email':
+          data[field] = faker.internet.email().toLowerCase();
+          break;
+        case 'required':
+          data[field] = constraint.value || faker.string.alphanumeric(10);
+          break;
+        default:
+          data[field] = this.generateField(constraint.type, constraint.options);
       }
     });
 
@@ -251,28 +251,28 @@ class TestDataGenerator {
       const constraint = constraints[field];
 
       switch (constraint.type) {
-      case 'string':
-        if (constraint.maxLength) {
-          data[field] = faker.string.alphanumeric(constraint.maxLength + 10);
-        } else {
-          data[field] = '';
-        }
-        break;
-      case 'number':
-        if (constraint.max) {
-          data[field] = constraint.max + 100;
-        } else {
-          data[field] = -999;
-        }
-        break;
-      case 'email':
-        data[field] = 'invalid-email-format';
-        break;
-      case 'required':
-        data[field] = null;
-        break;
-      default:
-        data[field] = null;
+        case 'string':
+          if (constraint.maxLength) {
+            data[field] = faker.string.alphanumeric(constraint.maxLength + 10);
+          } else {
+            data[field] = '';
+          }
+          break;
+        case 'number':
+          if (constraint.max) {
+            data[field] = constraint.max + 100;
+          } else {
+            data[field] = -999;
+          }
+          break;
+        case 'email':
+          data[field] = 'invalid-email-format';
+          break;
+        case 'required':
+          data[field] = null;
+          break;
+        default:
+          data[field] = null;
       }
     });
 

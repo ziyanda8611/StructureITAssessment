@@ -89,11 +89,11 @@ export default defineConfig({
   webServer:
     process.env.START_LOCAL_SERVER === 'true'
       ? {
-        command: 'npm run start',
-        url: 'http://127.0.0.1:3000',
-        reuseExistingServer: !process.env.CI,
-        timeout: 120 * 1000
-      }
+          command: 'npm run start',
+          url: 'http://127.0.0.1:3000',
+          reuseExistingServer: !process.env.CI,
+          timeout: 120 * 1000
+        }
       : undefined,
 
   /* Global setup and teardown */

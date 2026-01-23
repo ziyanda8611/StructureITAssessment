@@ -129,17 +129,17 @@ class Logger {
     };
 
     switch (status) {
-    case 'started':
-      this.info(`Step started: ${stepName}`, stepInfo);
-      break;
-    case 'passed':
-      this.info(`Step passed: ${stepName}`, stepInfo);
-      break;
-    case 'failed':
-      this.error(`Step failed: ${stepName}`, stepInfo);
-      break;
-    default:
-      this.info(`Step ${status}: ${stepName}`, stepInfo);
+      case 'started':
+        this.info(`Step started: ${stepName}`, stepInfo);
+        break;
+      case 'passed':
+        this.info(`Step passed: ${stepName}`, stepInfo);
+        break;
+      case 'failed':
+        this.error(`Step failed: ${stepName}`, stepInfo);
+        break;
+      default:
+        this.info(`Step ${status}: ${stepName}`, stepInfo);
     }
   }
 
@@ -158,17 +158,17 @@ class Logger {
     };
 
     switch (status) {
-    case 'started':
-      this.info(`Scenario started: ${scenarioName}`, scenarioInfo);
-      break;
-    case 'passed':
-      this.info(`Scenario passed: ${scenarioName}`, scenarioInfo);
-      break;
-    case 'failed':
-      this.error(`Scenario failed: ${scenarioName}`, scenarioInfo);
-      break;
-    default:
-      this.info(`Scenario ${status}: ${scenarioName}`, scenarioInfo);
+      case 'started':
+        this.info(`Scenario started: ${scenarioName}`, scenarioInfo);
+        break;
+      case 'passed':
+        this.info(`Scenario passed: ${scenarioName}`, scenarioInfo);
+        break;
+      case 'failed':
+        this.error(`Scenario failed: ${scenarioName}`, scenarioInfo);
+        break;
+      default:
+        this.info(`Scenario ${status}: ${scenarioName}`, scenarioInfo);
     }
   }
 

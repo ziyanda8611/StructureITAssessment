@@ -175,7 +175,11 @@ When('I fill the form with random test data', { timeout: 30000 }, async function
   this.formData = randomData;
 
   await this.webInputsPage.fillField('number', randomData.number);
-  let screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'fill-number-random', 'step');
+  let screenshot = await ScreenshotHelper.captureScreenshot(
+    this.page,
+    'fill-number-random',
+    'step'
+  );
   if (screenshot) {
     AllureHelper.attachScreenshot(
       screenshot,
@@ -268,7 +272,11 @@ When('I click on the date field', async function () {
   await this.webInputsPage.clickDateField();
 
   // Capture screenshot after clicking date field
-  const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'click-date-field', 'step');
+  const screenshot = await ScreenshotHelper.captureScreenshot(
+    this.page,
+    'click-date-field',
+    'step'
+  );
   if (screenshot) {
     AllureHelper.attachScreenshot(screenshot, 'After clicking on date field', this);
   }

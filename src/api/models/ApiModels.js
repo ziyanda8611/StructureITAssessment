@@ -52,7 +52,9 @@ export class EchoResponse {
    * @returns {boolean} True if valid
    */
   isValid() {
-    return this.message !== '' && typeof this.message === 'string' && this.message.startsWith('Hi ');
+    return (
+      this.message !== '' && typeof this.message === 'string' && this.message.startsWith('Hi ')
+    );
   }
 
   /**
@@ -203,7 +205,9 @@ export class CarsResponse {
    * @returns {boolean} True if valid
    */
   isValid() {
-    return Array.isArray(this.cars) && this.cars.length > 0 && this.cars.every(car => car.isValid());
+    return (
+      Array.isArray(this.cars) && this.cars.length > 0 && this.cars.every(car => car.isValid())
+    );
   }
 
   /**

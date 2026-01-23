@@ -139,23 +139,23 @@ class BaseApiClient {
         let response;
 
         switch (method.toUpperCase()) {
-        case 'GET':
-          response = await this.client.get(endpoint, config);
-          break;
-        case 'POST':
-          response = await this.client.post(endpoint, data, config);
-          break;
-        case 'PUT':
-          response = await this.client.put(endpoint, data, config);
-          break;
-        case 'PATCH':
-          response = await this.client.patch(endpoint, data, config);
-          break;
-        case 'DELETE':
-          response = await this.client.delete(endpoint, config);
-          break;
-        default:
-          throw new Error(`Unsupported HTTP method: ${method}`);
+          case 'GET':
+            response = await this.client.get(endpoint, config);
+            break;
+          case 'POST':
+            response = await this.client.post(endpoint, data, config);
+            break;
+          case 'PUT':
+            response = await this.client.put(endpoint, data, config);
+            break;
+          case 'PATCH':
+            response = await this.client.patch(endpoint, data, config);
+            break;
+          case 'DELETE':
+            response = await this.client.delete(endpoint, config);
+            break;
+          default:
+            throw new Error(`Unsupported HTTP method: ${method}`);
         }
 
         return {

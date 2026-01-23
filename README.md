@@ -396,76 +396,76 @@ Available tags for organizing tests:
 ### 📸 **Screenshot Helper** (NEW)
 
 ```javascript
-import { ScreenshotHelper } from '../utils/screenshotHelper.js'
+import { ScreenshotHelper } from '../utils/screenshotHelper.js';
 
 // Capture full page screenshot with automatic naming
-const screenshot = await ScreenshotHelper.captureScreenshot(page, 'test-action', 'step')
+const screenshot = await ScreenshotHelper.captureScreenshot(page, 'test-action', 'step');
 
 // Capture element-specific screenshot
 const elementScreenshot = await ScreenshotHelper.captureElementScreenshot(
   page,
   '#selector',
   'element-name'
-)
+);
 
 // Get relative path for reporting
-const relativePath = ScreenshotHelper.getRelativeScreenshotPath(absolutePath)
+const relativePath = ScreenshotHelper.getRelativeScreenshotPath(absolutePath);
 ```
 
 ### 🎯 **Allure Helper** (NEW)
 
 ```javascript
-import { AllureHelper } from '../utils/allureHelper.js'
+import { AllureHelper } from '../utils/allureHelper.js';
 
 // Attach screenshot to Allure report with description
-AllureHelper.attachScreenshot(screenshotPath, 'Action completed successfully', this)
+AllureHelper.attachScreenshot(screenshotPath, 'Action completed successfully', this);
 
 // Add test metadata
-AllureHelper.addSeverity('critical')
-AllureHelper.addTag('form-validation')
-AllureHelper.addEnvironment('Browser', 'chromium')
+AllureHelper.addSeverity('critical');
+AllureHelper.addTag('form-validation');
+AllureHelper.addEnvironment('Browser', 'chromium');
 ```
 
 ### 📊 **Test Data Generator** (Enhanced)
 
 ```javascript
-import { TestDataGenerator } from '../utils/testDataGenerator.js'
+import { TestDataGenerator } from '../utils/testDataGenerator.js';
 
 // Generate realistic web form data
-const formData = TestDataGenerator.generateWebInputFormData()
+const formData = TestDataGenerator.generateWebInputFormData();
 // Returns: { number: '123456', text: 'realistic text', password: 'SecurePass123', date: '2024-01-15' }
 
 // Generate user data with Faker.js
-const user = TestDataGenerator.generateUser()
-const company = TestDataGenerator.generateCompany()
+const user = TestDataGenerator.generateUser();
+const company = TestDataGenerator.generateCompany();
 
 // Generate boundary test data
-const maxLengthData = TestDataGenerator.generateMaxLengthData()
+const maxLengthData = TestDataGenerator.generateMaxLengthData();
 ```
 
 ### 🔍 **Logger** (Enhanced)
 
 ```javascript
-import { logger } from '../utils/logger.js'
+import { logger } from '../utils/logger.js';
 
-logger.info('Test step completed successfully')
+logger.info('Test step completed successfully');
 logger.error('Test failed with validation error', {
   field: 'email',
   expectedValue: 'test@example.com',
   actualValue: 'invalid-email',
   screenshot: screenshotPath
-})
-logger.debug('Form validation details', { formData, validationResults })
+});
+logger.debug('Form validation details', { formData, validationResults });
 ```
 
 ### ⚙️ **Common Utils**
 
 ```javascript
-import { CommonUtils } from '../utils/commonUtils.js'
+import { CommonUtils } from '../utils/commonUtils.js';
 
-await CommonUtils.wait(2000)
-await CommonUtils.retry(operation, 3, 1000)
-const randomValue = CommonUtils.generateRandomString(10)
+await CommonUtils.wait(2000);
+await CommonUtils.retry(operation, 3, 1000);
+const randomValue = CommonUtils.generateRandomString(10);
 ```
 
 ## 🔧 Development
@@ -488,7 +488,7 @@ const randomValue = CommonUtils.generateRandomString(10)
    ```javascript
    export class NewPage extends BasePage {
      async performAction() {
-       await this.clickElement(this.selectors.actionButton)
+       await this.clickElement(this.selectors.actionButton);
        // Auto-screenshot capture handled by BasePage
      }
    }
@@ -498,18 +498,18 @@ const randomValue = CommonUtils.generateRandomString(10)
 
    ```javascript
    When('I perform test actions', async function () {
-     await this.newPage.performAction()
+     await this.newPage.performAction();
 
      // Capture step screenshot
      const screenshot = await ScreenshotHelper.captureScreenshot(
        this.page,
        'action-completed',
        'step'
-     )
+     );
      if (screenshot) {
-       AllureHelper.attachScreenshot(screenshot, 'Action completed successfully', this)
+       AllureHelper.attachScreenshot(screenshot, 'Action completed successfully', this);
      }
-   })
+   });
    ```
 
 4. **Add Test Data if Required**

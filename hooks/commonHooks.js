@@ -108,14 +108,14 @@ BeforeAll({ timeout: 60000 }, async function () {
 
     logger.info(`Launching ${browserType} browser...`);
     switch (browserType) {
-    case 'firefox':
-      globalBrowser = await firefox.launch(browserOptions);
-      break;
-    case 'webkit':
-      globalBrowser = await webkit.launch(browserOptions);
-      break;
-    default:
-      globalBrowser = await chromium.launch(browserOptions);
+      case 'firefox':
+        globalBrowser = await firefox.launch(browserOptions);
+        break;
+      case 'webkit':
+        globalBrowser = await webkit.launch(browserOptions);
+        break;
+      default:
+        globalBrowser = await chromium.launch(browserOptions);
     }
 
     logger.info('Creating browser context...');

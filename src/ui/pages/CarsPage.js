@@ -177,7 +177,9 @@ class CarsPage extends BasePage {
       if (!found) {
         const hasCarName = (await this.page.locator(`*:has-text("${carName}")`).count()) > 0;
         if (hasCarName) {
-          logger.info(`${carName} found on page but not clickable - this is acceptable for testing`);
+          logger.info(
+            `${carName} found on page but not clickable - this is acceptable for testing`
+          );
           found = true;
         } else {
           // List available cars for debugging
