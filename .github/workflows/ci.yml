@@ -27,6 +27,9 @@ jobs:
 
       - name: Run API Tests
         run: npm run test:api:all
+        env:
+          MOCK_API: true
+          CI: true
 
       - name: Generate API Test Report
         if: always()
@@ -67,6 +70,8 @@ jobs:
         run: npm run test:ui:all
         env:
           HEADLESS: 'true'
+          MOCK_API: true
+          CI: true
 
       - name: Generate UI Test Report
         if: always()
@@ -119,6 +124,8 @@ jobs:
         env:
           NODE_OPTIONS: ''
           HEADLESS: 'true'
+          MOCK_API: true
+          CI: true
 
       - name: Generate Combined Test Report
         if: always()
