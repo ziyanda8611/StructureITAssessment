@@ -79,6 +79,31 @@ When('I wait for the cars page to load', { timeout: 15000 }, async function() {
   }
 });
 
+When('I wait for cars to be loaded dynamically', { timeout: 15000 }, async function() {
+  try {
+    // Wait for the fetch API call to complete and cars to be loaded
+    await this.page.waitForFunction(
+      () => document.getElementById('car-list').children.length > 0,
+      { timeout: 10000 }
+    );
+    logger.info('Cars loaded dynamically from API');
+    
+    // Take screenshot after cars are loaded
+    const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'cars-loaded-dynamically', 'step');
+    if (screenshot) {
+      AllureHelper.attachScreenshot(screenshot, 'Cars loaded dynamically', this);
+    }
+  } catch (error) {
+    logger.error(`Cars failed to load dynamically: ${error.message}`);
+    // Take failure screenshot
+    const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'cars-load-failure', 'failure');
+    if (screenshot) {
+      AllureHelper.attachScreenshot(screenshot, `Cars load failure: ${error.message}`, this);
+    }
+    throw error;
+  }
+});
+
 When('I click on {string} hyperlink', async function(carName) {
   await this.carsPage.selectCar(carName);
   logger.info(`Clicked on ${carName} hyperlink`);
@@ -91,6 +116,32 @@ When('I click on {string} hyperlink', async function(carName) {
 });
 
 // Then steps
+Then('the page should display car listings', async function() {
+  try {
+    // Check that cars are displayed
+    const carCount = await this.page.locator('[data-testid^="car-"]').count();
+    if (carCount === 0) {
+      throw new Error('No car listings found on the page');
+    }
+    
+    logger.info(`Found ${carCount} car listings on the page`);
+    
+    // Take screenshot showing car listings
+    const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'car-listings-displayed', 'verification');
+    if (screenshot) {
+      AllureHelper.attachScreenshot(screenshot, `Car listings displayed (${carCount} cars)`, this);
+    }
+  } catch (error) {
+    logger.error(`Car listings verification failed: ${error.message}`);
+    // Take failure screenshot
+    const screenshot = await ScreenshotHelper.captureScreenshot(this.page, 'car-listings-verification-failure', 'failure');
+    if (screenshot) {
+      AllureHelper.attachScreenshot(screenshot, `Car listings verification failure: ${error.message}`, this);
+    }
+    throw error;
+  }
+});
+
 Then('the page should load successfully', async function() {
   try {
     // Quick verification that page is still accessible

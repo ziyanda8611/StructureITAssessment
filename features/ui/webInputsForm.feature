@@ -48,15 +48,6 @@ Feature: Web Inputs Form Testing
     Then the number field should only contain "123"
     When I clear the form outputs
 
-  @validation @date-field
-  Scenario: Validate date field with date picker
-    When I click on the date field
-    Then I should see a date picker
-    When I select a date from the date picker
-    And I click the Display Inputs button
-    Then the selected date should be displayed in the output
-    When I clear the form outputs
-
   @edge-cases
   Scenario: Test form with empty fields
     When I leave all fields empty

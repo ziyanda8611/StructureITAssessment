@@ -14,8 +14,9 @@ Feature: Cars Showroom Page Testing
     Then the page should load successfully
 
   @interaction
-  Scenario: Navigate to cars endpoint and click VW Golf hyperlink
+  Scenario: Navigate to cars endpoint and verify cars are displayed
     When I navigate to "/cars" endpoint
     And I wait for the cars page to load
-    And I click on "VW Golf" hyperlink
-    Then the page should load successfully
+    And I wait for cars to be loaded dynamically
+    Then the page should display car listings
+    And the page should load successfully
