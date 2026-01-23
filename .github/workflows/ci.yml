@@ -26,14 +26,14 @@ jobs:
         run: npm ci
 
       - name: Run API Tests
-        run: npm run test:api:all
+        run: npm run test:api:all:safe
         env:
           MOCK_API: true
           CI: true
 
       - name: Generate API Test Report
         if: always()
-        run: npm run allure:generate
+        run: npm run allure:report
 
       - name: Upload API Test Results
         if: always()
@@ -75,7 +75,7 @@ jobs:
 
       - name: Generate UI Test Report
         if: always()
-        run: npm run allure:generate
+        run: npm run allure:report
 
       - name: Upload UI Test Results
         if: always()
@@ -112,7 +112,7 @@ jobs:
         run: npx playwright install --with-deps
 
       - name: Run All Tests
-        run: npm run test:all
+        run: npm run test:report:safe
         env:
           NODE_OPTIONS: ''
           HEADLESS: 'true'
@@ -121,7 +121,7 @@ jobs:
 
       - name: Generate Combined Test Report
         if: always()
-        run: npm run allure:generate
+        run: npm run allure:report
 
       - name: Upload Combined Test Results
         if: always()
